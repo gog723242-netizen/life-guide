@@ -1,0 +1,30 @@
+{
+  "name": "Life Guide",
+  "short_name": "LifeGuide",
+  "description": "AI 人生提升系统 — 每日日志、三维度评分、CBT认知重构、正念呼吸、力量训练",
+  "start_url": "life-guide-v3-analysis-20260614.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a14",
+  "theme_color": "#121222",
+  "scope": ".",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icon-192.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health-fitness", "productivity", "lifestyle"],
+  "screenshots": [],
+  "prefer_related_applications": false
+}

@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="theme-color" content="#121222">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Life Guide">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon-192.svg">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<title>Life Guide — 人生提升系统</title>
+<style>
+/* =============================================
+   RESET & VARIABLES
+   ============================================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a14;--bg2:#121222;--bg3:#1c1c3a;
+  --surface:rgba(28,28,58,0.55);--surface-h:rgba(28,28,58,0.85);
+  --t:#eeeef6;--t2:#a0a0c8;--t3:#7070a0;
+  --bd:rgba(80,80,140,0.25);--bd-l:rgba(80,80,140,0.10);
+  --P:#4A90D9;--Pb:rgba(74,144,217,0.15);--Pg:rgba(74,144,217,0.30);
+  --M:#5AAC6E;--Mb:rgba(90,172,110,0.15);--Mg:rgba(90,172,110,0.30);
+  --L:#E8913A;--Lb:rgba(232,145,58,0.15);--Lg:rgba(232,145,58,0.30);
+  --A:#9B6DFF;--Ab:rgba(155,109,255,0.15);--Ag:rgba(155,109,255,0.30);
+  --R:#FF6B6B;--Rb:rgba(255,107,107,0.15);
+  --C:#45D6D6;--Cb:rgba(69,214,214,0.15);
+  --Y:#FFD93D;--Yb:rgba(255,217,61,0.15);
+  --rad:14px;--rad-sm:8px;
+  --ff:'Inter','SF Pro','Segoe UI',system-ui,-apple-system,sans-serif;
+  --sh:0 6px 32px rgba(0,0,0,0.4);
+  --tr:0.3s cubic-bezier(0.4,0,0.2,1);
+}
+html,body{height:100%;font-family:var(--ff);background:linear-gradient(135deg,#0a0a14 0%,#0f0f24 50%,#0a0a14 100%);color:var(--t);overflow:hidden}
+body{display:flex;flex-direction:column}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--t3);border-radius:3px}
+
+/* =============================================
+   GLASS
+   ============================================= */
+.glass{background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd-l);border-radius:var(--rad)}
+.gls-s{background:var(--surface-h);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--bd);border-radius:var(--rad)}
+
+/* =============================================
+   HEADER
+   ============================================= */
+.hdr{
+  padding:12px 18px 10px;background:rgba(18,18,31,0.82);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--bd-l);
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+  position:sticky;top:0;z-index:10;
+}
+.hdr .br{display:flex;align-items:center;gap:8px}
+.hdr .lg{
+  width:30px;height:30px;border-radius:7px;
+  background:linear-gradient(135deg,var(--P),var(--M),var(--L));
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;
+}
+.hdr h1{font-size:16px;font-weight:700}
+.hdr h1 s{background:linear-gradient(135deg,var(--P),var(--M),var(--L));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hdr .meta{font-size:11px;color:var(--t3);margin-top:1px}
+
+/* =============================================
+   CONTENT
+   ============================================= */
+.ct{flex:1;overflow-y:auto;padding:16px 16px 76px;scroll-behavior:smooth;max-width:960px;margin:0 auto;width:100%}
+@media(min-width:640px){.ct{padding:20px 24px 76px;max-width:960px;width:100%}}
+@media(min-width:1200px){.ct{max-width:1080px;padding:24px 32px 76px}}
+
+/* =============================================
+   BOTTOM NAV
+   ============================================= */
+.bn{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(18,18,34,0.92);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--bd-l);
+  display:flex;justify-content:center;align-items:stretch;flex-wrap:nowrap;
+  padding:3px 0 max(3px,env(safe-area-inset-bottom));
+  z-index:100;gap:2px;
+}
+.nv{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:none;border:none;color:var(--t3);font-size:9px;
+  cursor:pointer;padding:4px 8px;transition:var(--tr);min-width:40px;font-family:var(--ff);position:relative;flex-shrink:0;
+}
+@media(min-width:768px){.nv{padding:4px 16px;font-size:10px}.nv .ic{font-size:20px}}
+.nv.act{color:var(--t)}
+.nv.act .ic{transform:scale(1.06)}
+.nv::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%) scaleX(0);width:18px;height:2px;border-radius:1px;transition:var(--tr)}
+.nv.act::after{transform:translateX(-50%) scaleX(1)}
+.nv[data-p="dash"].act::after{background:var(--P)}
+.nv[data-p="daily"].act::after{background:var(--M)}
+.nv[data-p="ana"].act::after{background:var(--A)}
+.nv[data-p="ob"].act::after{background:var(--L)}
+.nv:active{opacity:0.5}
+
+/* =============================================
+   PAGE
+   ============================================= */
+.pg{display:none}
+.pg.act{display:block;animation:in 0.3s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.sec-t{font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:0.5px;margin:16px 0 8px;display:flex;align-items:center;gap:6px}
+.sec-t::after{content:'';flex:1;height:1px;background:var(--bd-l)}
+
+/* =============================================
+   BUTTONS / INPUTS
+   ============================================= */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:8px 16px;border-radius:var(--rad-sm);
+  border:none;font-size:12px;font-weight:500;cursor:pointer;
+  transition:var(--tr);font-family:var(--ff);white-space:nowrap;
+}
+.btn:active{transform:scale(0.96)}
+.btn-p{background:var(--P);color:#fff}.btn-p:hover{box-shadow:0 4px 14px var(--Pb)}
+.btn-m{background:var(--M);color:#fff}
+.btn-l{background:var(--L);color:#fff}
+.btn-a{background:var(--A);color:#fff}.btn-a:hover{box-shadow:0 4px 14px var(--Ab)}
+.btn-g{background:transparent;color:var(--t2);border:1px solid var(--bd-l)}.btn-g:hover{background:var(--bg3);color:var(--t)}
+.btn-sm{padding:5px 10px;font-size:11px}
+.btn-ic{padding:5px;min-width:30px;height:30px}
+.bg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+
+input,textarea,select{
+  background:var(--bg3);border:1px solid var(--bd-l);border-radius:var(--rad-sm);
+  padding:9px 11px;color:var(--t);font-size:13px;width:100%;font-family:var(--ff);transition:var(--tr)
+}
+input:focus,textarea:focus{outline:none;border-color:var(--P);box-shadow:0 0 0 3px var(--Pb)}
+textarea{min-height:60px;resize:vertical}
+label{display:block;font-size:11px;color:var(--t2);margin-bottom:2px;margin-top:8px;font-weight:500}
+
+.bdg{display:inline-flex;padding:1px 7px;border-radius:6px;font-size:10px;font-weight:600}
+.bdg-p{background:var(--Pb);color:var(--P)}.bdg-m{background:var(--Mb);color:var(--M)}.bdg-l{background:var(--Lb);color:var(--L)}.bdg-a{background:var(--Ab);color:var(--A)}
+
+/* =============================================
+   DASHBOARD
+   ============================================= */
+.d-top{text-align:center;padding:6px 0 2px}
+.d-top .d{font-size:12px;color:var(--t3)}
+.d-top .g{font-size:19px;font-weight:700;margin:2px 0}
+.d-top .g s{background:linear-gradient(135deg,var(--P),var(--L));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.rings{display:flex;justify-content:center;gap:16px;margin:10px 0;padding:10px 0}
+.ri{display:flex;flex-direction:column;align-items:center;gap:3px}
+.sr{width:60px;height:60px;position:relative;flex-shrink:0}
+.sr svg{transform:rotate(-90deg)}
+.sr .b{fill:none;stroke:var(--bg3);stroke-width:5}
+.sr .f{fill:none;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset 0.8s cubic-bezier(0.4,0,0.2,1)}
+.sr .ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sr .ct .n{font-size:15px;font-weight:700;line-height:1}
+.sr .ct .s{font-size:8px;color:var(--t3)}
+.ri .rl{font-size:10px;color:var(--t2);font-weight:500}
+
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0}
+.sb{background:var(--surface);border:1px solid var(--bd-l);border-radius:var(--rad-sm);padding:12px 6px;text-align:center}
+.sb .n{font-size:20px;font-weight:700}
+.sb .l{font-size:9px;color:var(--t3);margin-top:1px;text-transform:uppercase;letter-spacing:0.3px}
+
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.qa button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:var(--rad-sm);background:var(--surface);border:1px solid var(--bd-l);cursor:pointer;transition:var(--tr);font-family:var(--ff);font-size:11px;color:var(--t2)}
+.qa button:hover{background:var(--surface-h);border-color:var(--bd);color:var(--t);transform:translateY(-1px)}
+.qa button .qi{font-size:20px}
+
+.ri-item{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd-l);font-size:12px}
+.ri-item:last-child{border-bottom:none}
+.ri-item .rd{color:var(--t3)}.ri-item .rs{font-weight:500}
+
+/* =============================================
+   DAILY
+   ============================================= */
+.ds{border-left:2px solid var(--bd);padding-left:12px;margin-bottom:16px;position:relative}
+.ds::before{content:'';position:absolute;left:-4px;top:3px;width:7px;height:7px;border-radius:50%}
+.ds.m{border-color:var(--P)}.ds.m::before{background:var(--P)}
+.ds.l{border-color:var(--M)}.ds.l::before{background:var(--M)}
+.ds.e{border-color:var(--L)}.ds.e::before{background:var(--L)}
+.ds .sl{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:5px;font-weight:600}
+.ds .sl .qt{color:var(--t2);font-weight:400;text-transform:none;letter-spacing:0;font-style:italic}
+
+.ti{display:flex;align-items:flex-start;gap:7px;padding:6px 0;border-bottom:1px solid var(--bd-l)}
+.ti:last-child{border-bottom:none}
+.ti input[type=checkbox]{margin-top:1px;accent-color:var(--M);width:14px;height:14px;cursor:pointer;flex-shrink:0}
+.ti .tt{flex:1;font-size:12px;line-height:1.4}
+.ti .tt.d{text-decoration:line-through;color:var(--t3)}
+
+.le{padding:4px 0;border-bottom:1px solid var(--bd-l);font-size:12px;color:var(--t2);line-height:1.5}
+.le:last-child{border-bottom:none}
+.le .tm{color:var(--t3);font-family:monospace;margin-right:5px;font-size:11px}
+
+.sr2{display:flex;align-items:center;gap:6px;margin:5px 0}
+.sr2 .dl{width:38px;font-size:11px;font-weight:600;flex-shrink:0}
+.sr2 input[type=range]{flex:1;-webkit-appearance:none;background:var(--bg3);height:3px;border-radius:2px}
+.sr2 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--bg2);cursor:pointer;border:2px solid;transition:var(--tr)}
+.sr2 input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+.sr2 .sv{width:22px;text-align:right;font-size:13px;font-weight:600}
+.st-t{text-align:right;font-size:14px;font-weight:700;margin-top:4px}
+.st-t s{background:linear-gradient(135deg,var(--P),var(--M),var(--L));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* =============================================
+   ANALYSIS
+   ============================================= */
+.ana-h{text-align:center;padding:14px 0 6px}
+.ana-h .ai{font-size:32px;margin-bottom:4px}
+.ana-h .at{font-size:13px;color:var(--t3)}
+
+.ana-stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0}
+.asb{background:var(--surface);border:1px solid var(--bd-l);border-radius:var(--rad-sm);padding:10px 6px;text-align:center}
+.asb .v{font-size:18px;font-weight:700}
+.asb .l{font-size:9px;color:var(--t3);margin-top:1px}
+
+.ana-chart{height:120px;display:flex;align-items:flex-end;gap:2px;padding:8px 0}
+.ana-cb{flex:1;border-radius:2px 2px 0 0;min-height:2px;position:relative;transition:height 0.6s ease}
+.ana-cb:hover{opacity:0.8}
+.ana-cb.p{background:var(--P)}.ana-cb.m{background:var(--M)}.ana-cb.l{background:var(--L)}.ana-cb.a{background:var(--A)}
+.ana-cb .tooltip{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--bd);padding:3px 7px;border-radius:4px;font-size:9px;white-space:nowrap;opacity:0;pointer-events:none;transition:var(--tr)}
+.ana-cb:hover .tooltip{opacity:1}
+
+.ana-insight{padding:10px 14px;margin:6px 0;border-left:3px solid var(--A);font-size:12px;line-height:1.6;color:var(--t2)}
+.ana-insight strong{color:var(--t)}
+
+.ana-cor{margin:8px 0}
+.ana-cor-item{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd-l);font-size:12px}
+.ana-cor-item:last-child{border-bottom:none}
+.ana-cor-bar{height:4px;border-radius:2px;background:var(--bg3);overflow:hidden;margin-top:4px}
+.ana-cor-bar .f{height:100%;border-radius:2px;transition:width 0.6s}
+
+/* OB */
+.ob-st{text-align:center;padding:16px 8px}
+.ob-st .oi{font-size:36px;margin-bottom:6px}
+.ob-st .oc{display:none}
+.ob-st.conn .od{display:none}
+.ob-st.conn .oc{display:inline}
+.ob-fp{font-size:11px;color:var(--M);padding:4px 10px;background:var(--Mb);border-radius:var(--rad-sm);display:inline-block;margin:6px 0;word-break:break-all}
+
+.oei{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--surface);border:1px solid var(--bd-l);border-radius:var(--rad-sm);margin-bottom:5px;transition:var(--tr)}
+.oei:hover{border-color:var(--bd)}
+.oei .oi2{flex:1}
+.oei .ot{font-size:12px;font-weight:500}
+.oei .od2{font-size:10px;color:var(--t3);margin-top:1px}
+.oei .oa{display:flex;gap:3px}
+
+/* GOALS */
+.gi2{padding:9px 0;border-bottom:1px solid var(--bd-l);display:flex;align-items:flex-start;gap:8px}
+.gi2:last-child{border-bottom:none}
+.gi2 .gif{flex:1}
+.gi2 .gt2{font-size:12px;font-weight:500;margin-bottom:2px}
+.gi2 .gm2{font-size:10px;color:var(--t3)}
+.gb{height:3px;background:var(--bg3);border-radius:2px;overflow:hidden;margin-top:4px}
+.gb .gf{height:100%;border-radius:2px;transition:width 0.5s}
+
+/* DECISIONS */
+.di2{background:var(--surface);border:1px solid var(--bd-l);border-radius:var(--rad-sm);padding:12px;margin-bottom:8px;border-left:3px solid var(--L);cursor:pointer;transition:var(--tr)}
+.di2:hover{border-color:var(--bd);background:var(--surface-h)}
+.di2 .ds2{font-size:10px;padding:1px 7px;border-radius:5px;display:inline-block;margin-bottom:3px;font-weight:600}
+.di2 .ds2.o{background:var(--Lb);color:var(--L)}.di2 .ds2.d{background:var(--Mb);color:var(--M)}
+.di2 h4{font-size:12px;font-weight:600;margin-bottom:1px}
+.di2 .dm2{font-size:10px;color:var(--t3)}
+
+/* WEEKLY */
+.wch{display:flex;justify-content:space-between;align-items:flex-end;height:70px;gap:3px;padding:6px 0}
+.wcg{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;height:100%}
+.wcw{flex:1;display:flex;justify-content:center;gap:1px;align-items:flex-end;width:100%}
+.wb{width:5px;border-radius:2px 2px 0 0;min-height:2px;transition:height 0.4s}
+.wb.p{background:var(--P)}.wb.m{background:var(--M)}.wb.l{background:var(--L)}
+.wcd{font-size:8px;color:var(--t3)}
+
+.ws{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.wsb{text-align:center;padding:8px;background:var(--surface);border:1px solid var(--bd-l);border-radius:var(--rad-sm)}
+.wsb .v{font-size:16px;font-weight:700}.wsb .l{font-size:9px;color:var(--t3);margin-top:1px}
+
+/* MODAL */
+.mo{
+  position:fixed;inset:0;background:rgba(0,0,0,0.55);
+  display:none;align-items:center;justify-content:center;
+  z-index:200;padding:20px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)
+}
+.mo.s{display:flex}
+.mod{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--rad);padding:20px;width:100%;max-width:440px;max-height:75vh;overflow-y:auto}
+.mod h3{font-size:15px;font-weight:600;margin-bottom:12px}
+.mod .bg{margin-top:12px;justify-content:flex-end}
+
+/* TOAST */
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:var(--bg2);color:var(--t);padding:9px 18px;border-radius:var(--rad-sm);border:1px solid var(--bd);font-size:12px;z-index:999;box-shadow:var(--sh);transition:opacity 0.3s;opacity:0;pointer-events:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+</style>
+</head>
+<body>
+
+<!-- ============================== HEADER ============================== -->
+<header class="hdr">
+  <div class="br"><div class="lg">LG</div><div><h1><s>Life Guide</s></h1><div class="meta" id="hd"></div></div></div>
+  <div class="bg" style="margin:0;gap:2px">
+    <button class="btn btn-sm btn-g btn-ic" id="btnAM">🌅</button>
+    <button class="btn btn-sm btn-g btn-ic" id="btnPM">🌙</button>
+  </div>
+</header>
+
+<!-- ============================== CONTENT ============================== -->
+<div class="ct" id="ct">
+
+  <!-- ══════ DASHBOARD ══════ -->
+  <div class="pg act" id="pg-dash">
+    <div class="d-top"><div class="d" id="dd"></div><div class="g" id="dg"></div></div>
+    <div class="glass" style="padding:4px 10px"><div class="rings">
+      <div class="ri"><div class="sr"><svg viewBox="0 0 36 36"><path class="b" d="M18 2.0845a15.9155 15.9155 0 0 1 0 31.831 15.9155 15.9155 0 0 1 0-31.83"/><path class="f" id="rP" d="M18 2.0845a15.9155 15.9155 0 0 1 0 31.831 15.9155 15.9155 0 0 1 0-31.83" style="stroke:var(--P);stroke-dasharray:100;stroke-dashoffset:100"/></svg><div class="ct"><span class="n" style="color:var(--P)" id="rnP">0</span><span class="s">身体</span></div></div></div>
+      <div class="ri"><div class="sr"><svg viewBox="0 0 36 36"><path class="b" d="M18 2.0845a15.9155 15.9155 0 0 1 0 31.831 15.9155 15.9155 0 0 1 0-31.83"/><path class="f" id="rM" d="M18 2.0845a15.9155 15.9155 0 0 1 0 31.831 15.9155 15.9155 0 0 1 0-31.83" style="stroke:var(--M);stroke-dasharray:100;stroke-dashoffset:100"/></svg><div class="ct"><span class="n" style="color:var(--M)" id="rnM">0</span><span class="s">心智</span></div></div></div>
+      <div class="ri"><div class="sr"><svg viewBox="0 0 36 36"><path class="b" d="M18 2.0845a15.9155 15.9155 0 0 1 0 31.831 15.9155 15.9155 0 0 1 0-31.83"/><path class="f" id="rL" d="M18 2.0845a15.9155 15.9155 0 0 1 0 31.831 15.9155 15.9155 0 0 1 0-31.83" style="stroke:var(--L);stroke-dasharray:100;stroke-dashoffset:100"/></svg><div class="ct"><span class="n" style="color:var(--L)" id="rnL">0</span><span class="s">生活</span></div></div></div>
+    </div></div>
+    <div class="g3"><div class="sb"><div class="n" style="color:var(--P)" id="sT">0</div><div class="l">今日总分</div></div><div class="sb"><div class="n" style="color:var(--M)" id="sS">0</div><div class="l">连续打卡</div></div><div class="sb"><div class="n" style="color:var(--L)" id="sA">0</div><div class="l">周均分</div></div></div>
+    <div class="sec-t">⚡ 快捷</div>
+    <div class="qa">
+      <button onclick="go('daily')"><span class="qi">📝</span>今日日志</button>
+      <button onclick="go('ana')"><span class="qi">🔬</span>数据分析</button>
+      <button onclick="go('ob')"><span class="qi">📦</span>导入/导出</button>
+      <button onclick="openDec()"><span class="qi">⚖️</span>新决策</button>
+    </div>
+    <div class="sec-t">📖 最近记录</div>
+    <div class="glass" style="padding:8px 12px"><div id="rl" style="font-size:12px;color:var(--t3);text-align:center;padding:14px 0">开始记录你的人生旅程 🌟</div></div>
+  </div>
+
+  <!-- ══════ DAILY ══════ -->
+  <div class="pg" id="pg-daily">
+    <h2 style="font-size:16px;font-weight:700;margin-bottom:2px" id="dt">📝 今日日志</h2>
+    <div style="font-size:11px;color:var(--t3);margin-bottom:12px" id="dsb"></div>
+
+    <div class="ds m"><div class="sl">🌅 晨间 <span class="qt">"今日我当行何善事？"</span></div>
+      <div id="ml"></div>
+      <div class="bg"><button class="btn btn-sm btn-g" id="btnAddTodo">+ 添加要事</button><button class="btn btn-sm btn-p" id="btnSaveM">💾 保存</button></div>
+    </div>
+    <div class="ds l"><div class="sl">📝 日常记录</div>
+      <div id="ll"></div>
+      <div style="display:flex;gap:5px;margin-top:5px"><input type="text" id="li" placeholder="记录此刻..." style="flex:1;padding:7px 9px"><button class="btn btn-sm btn-m" id="btnLog">记录</button></div>
+    </div>
+    <div class="ds e"><div class="sl">🌙 晚间 <span class="qt">"今日我行了何善事？"</span></div>
+      <div style="margin:6px 0">
+        <div class="sr2"><span class="dl" style="color:var(--P)">🔵身体</span><input type="range" min="0" max="30" value="0" class="sliP"><span class="sv" style="color:var(--P)" id="svP">0</span></div>
+        <div class="sr2"><span class="dl" style="color:var(--M)">🟢心智</span><input type="range" min="0" max="30" value="0" class="sliM"><span class="sv" style="color:var(--M)" id="svM">0</span></div>
+        <div class="sr2"><span class="dl" style="color:var(--L)">🟠生活</span><input type="range" min="0" max="30" value="0" class="sliL"><span class="sv" style="color:var(--L)" id="svL">0</span></div>
+        <div class="st-t">总分: <s id="stP">0</s>/300</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><div><label>😊 核心情绪</label><input type="text" id="em" placeholder="如：平静/焦虑/自责..."></div><div><label>📅 连续天数</label><input type="text" id="es" style="font-weight:700;color:var(--M)"></div></div>
+
+      <!-- CBT Cognitive Distortions -->
+      <div style="margin:8px 0">
+        <div style="font-size:11px;font-weight:600;color:var(--A);margin-bottom:4px">🧠 CBT 认知偏差检查（可多选）</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px" id="cbDistortions">
+          <label class="cb-label" style="display:flex;align-items:center;gap:4px;padding:3px 8px;background:var(--Ab);border-radius:6px;font-size:11px;cursor:pointer"><input type="checkbox" class="cb-d" value="非黑即白"> 非黑即白</label>
+          <label class="cb-label" style="display:flex;align-items:center;gap:4px;padding:3px 8px;background:var(--Rb);border-radius:6px;font-size:11px;cursor:pointer"><input type="checkbox" class="cb-d" value="灾难化"> 灾难化</label>
+          <label class="cb-label" style="display:flex;align-items:center;gap:4px;padding:3px 8px;background:var(--Yb);border-radius:6px;font-size:11px;cursor:pointer"><input type="checkbox" class="cb-d" value="贴标签"> 贴标签</label>
+          <label class="cb-label" style="display:flex;align-items:center;gap:4px;padding:3px 8px;background:var(--Lb);border-radius:6px;font-size:11px;cursor:pointer"><input type="checkbox" class="cb-d" value="应该陈述"> 应该陈述</label>
+          <label class="cb-label" style="display:flex;align-items:center;gap:4px;padding:3px 8px;background:var(--Pb);border-radius:6px;font-size:11px;cursor:pointer"><input type="checkbox" class="cb-d" value="过滤正面"> 过滤正面</label>
+          <label class="cb-label" style="display:flex;align-items:center;gap:4px;padding:3px 8px;background:var(--Mb);border-radius:6px;font-size:11px;cursor:pointer"><input type="checkbox" class="cb-d" value="情绪推理"> 情绪推理</label>
+          <label class="cb-label" style="display:flex;align-items:center;gap:4px;padding:3px 8px;background:var(--Cb);border-radius:6px;font-size:11px;cursor:pointer"><input type="checkbox" class="cb-d" value="过度概括"> 过度概括</label>
+        </div>
+        <div style="margin-top:4px;display:none" id="cbAltSuggestion">
+          <div style="font-size:10px;color:var(--t2);margin-bottom:2px">💡 替代思维建议</div>
+          <input type="text" id="cbAlt" placeholder="更平衡的视角..." style="font-size:12px;padding:6px 8px">
+        </div>
+      </div>
+
+      <label>🙏 感恩记录 <span style="color:var(--t3);font-weight:400">（今天值得感恩的一件事）</span></label>
+      <textarea id="eg" placeholder="例如：感谢某人帮我..." style="min-height:40px"></textarea>
+
+      <!-- VIA Character Strengths -->
+      <div style="margin:6px 0">
+        <div style="font-size:11px;font-weight:600;color:var(--M);margin-bottom:3px">💪 今天我动用了什么优势？</div>
+        <select id="viaStrength" style="font-size:12px;padding:5px 8px">
+          <option value="">— 选择你的优势 —</option>
+          <option value="创造力">🎨 创造力</option>
+          <option value="好奇心">🔍 好奇心</option>
+          <option value="判断力">⚖️ 判断力</option>
+          <option value="热爱学习">📚 热爱学习</option>
+          <option value="勇气">🦁 勇气</option>
+          <option value="毅力">🔥 毅力</option>
+          <option value="诚实">💎 诚实</option>
+          <option value="热情">✨ 热情</option>
+          <option value="善良">💝 善良</option>
+          <option value="爱">💕 爱</option>
+          <option value="社交智慧">🤝 社交智慧</option>
+          <option value="公平">⚖️ 公平</option>
+          <option value="领导力">👑 领导力</option>
+          <option value="团队精神">👥 团队精神</option>
+          <option value="宽容">🕊️ 宽容</option>
+          <option value="谦逊">🌱 谦逊</option>
+          <option value="谨慎">🛡️ 谨慎</option>
+          <option value="自律">🎯 自律</option>
+          <option value="审美">🎭 审美</option>
+          <option value="感恩">🙏 感恩</option>
+          <option value="希望">🌟 希望</option>
+          <option value="幽默">😄 幽默</option>
+          <option value="灵性">🧘 灵性</option>
+        </select>
+      </div>
+
+      <label>💡 今日领悟</label><textarea id="ei" placeholder="学到了什么？有什么洞察？" style="min-height:40px"></textarea>
+
+      <!-- Mindfulness Button -->
+      <div style="margin:6px 0">
+        <button class="btn btn-sm btn-g" id="btnMindfulness" style="font-size:11px">🧘 需要平复情绪？点此做呼吸练习</button>
+        <div id="mindfulnessPanel" style="display:none;margin-top:6px;padding:12px;background:var(--bg3);border-radius:var(--rad-sm);text-align:center">
+          <div style="font-size:13px;font-weight:600;color:var(--C);margin-bottom:6px">🌬️ 4-7-8 呼吸法</div>
+          <div style="font-size:28px;color:var(--C);margin:8px 0" id="breathDisplay">吸气</div>
+          <div style="font-size:12px;color:var(--t2);margin-bottom:8px">吸气4秒 · 屏息7秒 · 呼气8秒</div>
+          <button class="btn btn-sm btn-a" id="btnStartBreath">▶ 开始（3轮）</button>
+          <div style="margin-top:8px;font-size:11px;color:var(--t3)" id="breathProgress"></div>
+        </div>
+      </div>
+
+      <div class="bg" style="justify-content:space-between"><button class="btn btn-l" id="btnSaveE">💾 保存晚间</button><button class="btn btn-g" id="btnExpD">📄 导出 .md</button></div>
+    </div>
+  </div>
+
+  <!-- ══════ ANALYSIS ══════ -->
+  <div class="pg" id="pg-ana">
+    <div class="ana-h"><div class="ai" style="font-size:36px">🔬</div><div style="font-size:22px;font-weight:700;background:linear-gradient(135deg,var(--A),var(--C),var(--Y));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:4px 0">人生数据分析引擎</div><div class="at" style="font-size:13px">科学严谨 · 多维洞察 · 模式识别</div></div>
+
+    <div id="anaEmpty" style="text-align:center;padding:32px 20px;color:var(--t3)">
+      <div style="font-size:40px;margin-bottom:10px">📊</div>
+      <div style="font-size:15px;font-weight:600;margin-bottom:6px">还没有足够的数据进行分析</div>
+      <div style="font-size:12px;margin-bottom:16px;color:var(--t2)">从 Obsidian 导入历史日记，或先记录几天数据</div>
+      <button class="btn btn-a" id="btnAnaImport">📂 从 OB 导入并分析</button>
+      <div style="margin-top:12px;font-size:11px;color:var(--t3)">支持识别 日记/ 目录下的 YYYY-MM-DD.md 格式</div>
+    </div>
+
+    <div id="anaContent" style="display:none">
+      <!-- Overview Banner -->
+      <div class="gls-s" style="padding:18px;margin-bottom:14px;background:linear-gradient(135deg,rgba(155,109,255,0.08),rgba(69,214,214,0.08));border-color:rgba(155,109,255,0.2)">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div><div style="font-size:12px;color:var(--t2);font-weight:500">分析跨度</div><div style="font-size:18px;font-weight:700" id="anaSpan">—</div></div>
+          <div><div style="font-size:12px;color:var(--t2);font-weight:500">总记录</div><div style="font-size:18px;font-weight:700" id="anaTotal">0</div></div>
+          <div><div style="font-size:12px;color:var(--t2);font-weight:500">平均分</div><div style="font-size:18px;font-weight:700;color:var(--A)" id="anaAvg">0</div></div>
+          <div><div style="font-size:12px;color:var(--t2);font-weight:500">最佳维度</div><div style="font-size:18px;font-weight:700" id="anaBestDim">—</div></div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm btn-a" id="btnAnaRefresh">🔄 重新分析</button>
+            <button class="btn btn-sm btn-g" onclick="expAReport()">📄 导出报告</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="ana-stat" id="anaStats"></div>
+
+      <!-- Emotion Analysis -->
+      <div class="gls-s" style="padding:16px;margin-bottom:12px;background:linear-gradient(135deg,rgba(255,107,107,0.04),rgba(255,217,61,0.04))">
+        <div class="sec-t" style="margin-top:0">💭 情绪分析</div>
+        <div id="anaMoodDisplay" style="min-height:40px"></div>
+        <div class="ana-insight" id="moodInsight" style="display:none"></div>
+      </div>
+
+      <!-- Dimension Trend -->
+      <div class="gls-s" style="padding:16px;margin-bottom:12px">
+        <div class="sec-t" style="margin-top:0">📈 三维度趋势（最近14天）</div>
+        <div class="ana-chart" id="anaTrend" style="height:140px"></div>
+        <div style="display:flex;justify-content:center;gap:18px;font-size:11px;color:var(--t2);margin-top:6px">
+          <span><span style="color:var(--P);font-weight:700">●</span> 身体 <span id="legP" style="color:var(--t)">0</span></span>
+          <span><span style="color:var(--M);font-weight:700">●</span> 心智 <span id="legM" style="color:var(--t)">0</span></span>
+          <span><span style="color:var(--L);font-weight:700">●</span> 生活 <span id="legL" style="color:var(--t)">0</span></span>
+        </div>
+      </div>
+
+      <!-- Dimension Score Distribution -->
+      <div class="gls-s" style="padding:16px;margin-bottom:12px">
+        <div class="sec-t" style="margin-top:0">📊 各维度得分分布</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px" id="anaDimBars"></div>
+      </div>
+
+      <!-- Day-of-week pattern -->
+      <div class="gls-s" style="padding:16px;margin-bottom:12px">
+        <div class="sec-t" style="margin-top:0">📅 星期分布模式</div>
+        <div class="ana-chart" id="anaDow" style="height:110px"></div>
+        <div class="ana-insight" id="dowInsight" style="display:none"></div>
+      </div>
+
+      <!-- Recurring Themes -->
+      <div class="gls-s" style="padding:16px;margin-bottom:12px;background:linear-gradient(135deg,rgba(155,109,255,0.04),rgba(69,214,214,0.04))">
+        <div class="sec-t" style="margin-top:0">🔄 反复出现的主题</div>
+        <div id="anaThemes" style="font-size:13px;line-height:1.8"></div>
+      </div>
+
+      <!-- Correlation -->
+      <div class="gls-s" style="padding:16px;margin-bottom:12px">
+        <div class="sec-t" style="margin-top:0">🔗 维度相关性</div>
+        <div id="anaCor"></div>
+        <div class="ana-insight" id="corInsight" style="display:none"></div>
+      </div>
+
+      <!-- Comprehensive Report -->
+      <div class="gls-s" style="padding:20px;margin:14px 0;background:linear-gradient(135deg,rgba(155,109,255,0.06),rgba(255,107,107,0.04));border-color:rgba(155,109,255,0.15)">
+        <div class="sec-t" style="margin-top:0;font-size:13px">🧠 综合分析报告</div>
+        <div id="anaReport" style="font-size:13px;line-height:1.8"></div>
+      </div>
+
+      <!-- Deep Psychological Analysis -->
+      <div class="gls-s" style="padding:20px;margin:14px 0;background:linear-gradient(135deg,rgba(255,107,107,0.05),rgba(155,109,255,0.05));border-color:rgba(155,109,255,0.15)" id="deepAnalysisSection">
+        <div class="sec-t" style="margin-top:0;font-size:13px">🧬 深层心理模式分析</div>
+        <div id="deepAnalysisContent" style="font-size:13px;line-height:1.8">
+          <div style="text-align:center;padding:16px;color:var(--t3)">导入足够数据后自动生成深度分析</div>
+        </div>
+      </div>
+
+      <!-- Action -->
+      <div class="bg" style="justify-content:center;margin-top:8px">
+        <button class="btn btn-a" id="btnAnaImport2">📂 从OB导入更多</button>
+        <button class="btn btn-g" onclick="expAReport()">📄 导出分析报告 .md</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ OBSIDIAN ══════ -->
+  <div class="pg" id="pg-ob">
+    <h2 style="font-size:16px;font-weight:700;margin-bottom:2px">📦 Obsidian</h2>
+    <div style="font-size:11px;color:var(--t3);margin-bottom:12px">导入历史日志 · 导出到仓库</div>
+
+    <div class="gls-s ob-st" id="obS">
+      <div class="od"><div class="oi">🔌</div><div style="font-size:14px;font-weight:600;margin-bottom:3px">未连接</div><div style="font-size:11px;color:var(--t2);margin-bottom:10px">选择你的 Obsidian Vault 文件夹</div>
+        <button class="btn btn-p" id="btnObConn">📂 选择仓库</button>
+        <div style="margin-top:6px;font-size:10px;color:var(--t3)">支持 Chrome/Edge</div>
+      </div>
+      <div class="oc"><div class="oi">✅</div><div style="font-size:14px;font-weight:600;margin-bottom:3px">已连接</div><div class="ob-fp" id="obFP"></div>
+        <div style="font-size:10px;color:var(--t2);margin:4px 0 8px">可导入历史日志或导出数据</div>
+        <button class="btn btn-sm btn-g" id="btnObDisc">断开</button>
+      </div>
+    </div>
+
+    <div class="sec-t">📥 导入历史</div>
+    <div class="glass" style="padding:10px 12px;margin-bottom:8px">
+      <div style="font-size:12px;font-weight:500;margin-bottom:4px">📂 从 OB 导入历史日记</div>
+      <div style="font-size:10px;color:var(--t3);margin-bottom:8px">扫描 life-guide/journal/ 目录下的 .md 文件并导入</div>
+      <button class="btn btn-a" id="btnObImport">🚀 扫描并导入</button>
+      <div id="obImportResult" style="font-size:11px;color:var(--M);margin-top:6px"></div>
+    </div>
+
+    <div class="sec-t">📤 导出到仓库</div>
+    <div id="obEL"></div>
+
+    <div class="sec-t">📁 目录结构</div>
+    <div class="glass" style="padding:10px 12px;font-size:11px;color:var(--t2);font-family:monospace;line-height:1.7">
+      <span style="color:var(--P)">life-guide/</span><br>├── <span style="color:var(--M)">journal/</span>YYYY/MM/YYYY-MM-DD.md<br>├── <span style="color:var(--M)">weekly/</span>YYYY-WW.md<br>├── <span style="color:var(--M)">goals/</span>YYYY.md<br>├── <span style="color:var(--M)">decisions/</span>index.md<br>└── <span style="color:var(--L)">backup.json</span>
+    </div>
+  </div>
+
+  <!-- ══════ GOALS ══════ -->
+  <div class="pg" id="pg-goals">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="font-size:16px;font-weight:700">🎯 年度目标</h2><select id="gy" style="width:auto;padding:5px 8px;font-size:11px"></select></div>
+    <div class="glass" style="padding:10px 12px;margin-bottom:8px"><div class="sec-t" style="margin-top:0">🔵 身体</div><div id="gP"></div><button class="btn btn-sm btn-g" onclick="addG('phys')">+ 添加</button></div>
+    <div class="glass" style="padding:10px 12px;margin-bottom:8px"><div class="sec-t" style="margin-top:0">🟢 心智</div><div id="gM"></div><button class="btn btn-sm btn-g" onclick="addG('ment')">+ 添加</button></div>
+    <div class="glass" style="padding:10px 12px;margin-bottom:8px"><div class="sec-t" style="margin-top:0">🟠 生活</div><div id="gL"></div><button class="btn btn-sm btn-g" onclick="addG('life')">+ 添加</button></div>
+  </div>
+
+  <!-- ══════ DECISIONS ══════ -->
+  <div class="pg" id="pg-dec">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="font-size:16px;font-weight:700">⚖️ 决策</h2><button class="btn btn-sm btn-p" onclick="openDec()">+ 新决策</button></div>
+    <div id="dcl"></div>
+  </div>
+
+  <!-- ══════ WEEKLY ══════ -->
+  <div class="pg" id="pg-wk">
+    <h2 style="font-size:16px;font-weight:700;margin-bottom:2px">📊 周回顾</h2>
+    <div style="font-size:11px;color:var(--t3);margin-bottom:10px" id="wl"></div>
+    <div class="ws"><div class="wsb"><div class="v" style="color:var(--P)" id="wP">0</div><div class="l">身体均分</div></div><div class="wsb"><div class="v" style="color:var(--M)" id="wM">0</div><div class="l">心智均分</div></div><div class="wsb"><div class="v" style="color:var(--L)" id="wL">0</div><div class="l">生活均分</div></div><div class="wsb"><div class="v" id="wB">—</div><div class="l">最佳维度</div></div></div>
+    <div class="glass" style="padding:10px 12px;margin-bottom:8px"><div class="sec-t" style="margin-top:0">📈 趋势</div><div class="wch" id="wCh"></div></div>
+    <div class="glass" style="padding:10px 12px"><div class="sec-t" style="margin-top:0">🔍 反思</div><label>✅ 做得好</label><textarea id="wg" style="min-height:38px;margin-bottom:6px"></textarea><label>🚧 受阻</label><textarea id="wb" style="min-height:38px;margin-bottom:6px"></textarea><label>🎯 下周重点</label><textarea id="wn" style="min-height:38px"></textarea>
+      <div class="bg" style="justify-content:space-between"><button class="btn btn-p" onclick="saveW()">💾 保存</button><button class="btn btn-g" onclick="expW()">📄 导出 .md</button></div>
+    </div>
+  </div>
+
+  <!-- ══════ SETTINGS ══════ -->
+  <div class="pg" id="pg-set">
+    <h2 style="font-size:16px;font-weight:700;margin-bottom:10px">⚙️ 设置</h2>
+    <div style="text-align:center;padding:12px 0"><div style="font-size:32px;margin-bottom:4px">🧭</div><div style="font-size:15px;font-weight:700">Life Guide v3.0</div><div style="font-size:10px;color:var(--t3);margin-bottom:10px">整合13个人生系统 · 科学分析 · OB原生集成</div></div>
+    <div class="glass" style="padding:10px 12px;margin-bottom:8px"><div class="sec-t" style="margin-top:0">📚 参考</div><div style="font-size:11px;color:var(--t2);line-height:1.6">davidhariri/life-system · noahdevelopsio/Life0S · AJxRias/Triad-App · mudasirllc23-design/LifetradingOs · 以及更多</div></div>
+    <div class="glass" style="padding:10px 12px"><div class="sec-t" style="margin-top:0">💾 数据</div><div style="font-size:11px;color:var(--t2);margin-bottom:8px">所有数据存储在本地。</div><div class="bg"><button class="btn btn-sm btn-g" onclick="expJSON()">📤 导出</button><button class="btn btn-sm btn-g" onclick="document.getElementById('impF').click()">📥 导入</button><input type="file" id="impF" accept=".json" style="display:none"><button class="btn btn-sm btn-g" style="color:#e74c3c" onclick="rst()">🗑️ 重置</button></div></div>
+  </div>
+
+</div>
+
+<!-- ============================== BOTTOM NAV ============================== -->
+<nav class="bn" id="bn">
+  <button class="nv act" data-p="dash"><span class="ic">📊</span>仪表</button>
+  <button class="nv" data-p="daily"><span class="ic">📝</span>每日</button>
+  <button class="nv" data-p="ana"><span class="ic">🔬</span>分析</button>
+  <button class="nv" data-p="ob"><span class="ic">📦</span>OB</button>
+  <button class="nv" data-p="goals"><span class="ic">🎯</span>目标</button>
+  <button class="nv" data-p="dec"><span class="ic">⚖️</span>决策</button>
+  <button class="nv" data-p="wk"><span class="ic">📊</span>周报</button>
+  <button class="nv" data-p="set"><span class="ic">⚙️</span>设置</button>
+</nav>
+
+<!-- ============================== MODALS ============================== -->
+<div class="mo" id="mDec"><div class="mod"><h3 id="dmT">📝 新决策</h3>
+  <label>标题</label><input type="text" id="dct">
+  <label>背景</label><textarea id="dcc" style="min-height:40px"></textarea>
+  <label>选项（A/B 优劣）</label><textarea id="dco" style="min-height:44px"></textarea>
+  <label>标准（什么最重要？）</label><input type="text" id="dcr">
+  <!-- ACT Fear Concretization -->
+  <div style="margin:6px 0;padding:8px;background:var(--Ab);border-radius:var(--rad-sm)">
+    <div style="font-size:11px;font-weight:600;color:var(--A);margin-bottom:4px">🎯 ACT 决策拆分</div>
+    <label style="font-size:10px;color:var(--t2);margin:0">最坏情况是什么？</label>
+    <textarea id="dcFear" style="min-height:32px;font-size:12px;margin-bottom:4px" placeholder="如果最坏的情况发生..."></textarea>
+    <label style="font-size:10px;color:var(--t2);margin:0">我能承受吗？</label>
+    <input type="text" id="dcTolerate" style="font-size:12px;margin-bottom:4px" placeholder="是的，因为...">
+    <label style="font-size:10px;color:var(--t2);margin:0">今天能做的第一步</label>
+    <input type="text" id="dcFirstStep" style="font-size:12px" placeholder="哪怕只做1%...">
+  </div>
+  <label>截至</label><input type="date" id="dcd"><div id="dci" style="display:none"></div>
+  <div class="bg"><button class="btn btn-g" onclick="clM('mDec')">取消</button><button class="btn btn-p" onclick="svDec()">保存</button></div>
+</div></div>
+
+<div class="mo" id="mG"><div class="mod"><h3>🎯 目标</h3>
+  <label>目标</label><input type="text" id="gti"><label>衡量</label><input type="text" id="gme"><label>进度 %</label><input type="number" id="gpr" min="0" max="100" value="0"><div id="gdi" style="display:none"></div>
+  <div class="bg"><button class="btn btn-g" onclick="clM('mG')">取消</button><button class="btn btn-p" onclick="svG()">保存</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================== DATA ==============================
+const KEY='lg3';const MT={entries:{},goals:{},decisions:[],weekly:{}};
+function ld(){try{return JSON.parse(localStorage.getItem(KEY))||JSON.parse(JSON.stringify(MT))}catch(e){return JSON.parse(JSON.stringify(MT))}}
+function sd(d){if(!d)return;localStorage.setItem(KEY,JSON.stringify(d))}
+function td(){const d=new Date();return d.toISOString().slice(0,10)}
+function tcn(){const d=new Date(),w=['日','一','二','三','四','五','六'];return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+w[d.getDay()]}
+function wn(d){d=new Date(d);d.setDate(d.getDate()+3-(d.getDay()+6)%7);const w=new Date(d.getFullYear(),0,4);return d.getFullYear()+'-W'+String(Math.ceil(((d-w)/86400000+w.getDay()+1)/7)).padStart(2,'0')}
+function dimL(d){return d==='phys'?'🔵身体':d==='ment'?'🟢心智':'🟠生活'}
+
+// ============================== NAV ==============================
+function go(p){
+  document.querySelectorAll('.pg').forEach(el=>el.classList.remove('act'));
+  document.querySelectorAll('.nv').forEach(el=>el.classList.remove('act'));
+  const pg=document.getElementById('pg-'+p);if(pg)pg.classList.add('act');
+  const nv=document.querySelector('.nv[data-p="'+p+'"]');if(nv)nv.classList.add('act');
+  rP(p);
+}
+document.querySelectorAll('.nv').forEach(el=>el.addEventListener('click',()=>go(el.dataset.p)));
+
+function rP(p){
+  if(p==='dash')rD();
+  else if(p==='daily')rDL();
+  else if(p==='ana')rA();
+  else if(p==='ob')rOB();
+  else if(p==='goals')rG();
+  else if(p==='dec')rDC();
+  else if(p==='wk')rWK();
+}
+
+// ============================== TOAST ==============================
+let _t;
+function tt(m){const el=document.getElementById('toast');el.textContent=m;el.style.opacity='1';clearTimeout(_t);_t=setTimeout(()=>el.style.opacity='0',2000)}
+
+// ============================== MODAL ==============================
+function opM(id){document.getElementById(id).classList.add('s')}
+function clM(id){document.getElementById(id).classList.remove('s')}
+document.querySelectorAll('.mo').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('s')}))
+
+// ============================== DASHBOARD ==============================
+function rD(){
+  const db=ld(),t=td();
+  document.getElementById('dd').textContent=tcn();
+  const h=new Date().getHours();
+  const gs=['🌙 夜深了','☀️ 早上好','☀️ 上午好','🥗 中午好','🚀 下午好','🌙 晚上好'];
+  document.getElementById('dg').innerHTML=gs[h<6?0:h<9?1:h<12?2:h<14?3:h<18?4:5]+' <s style="font-weight:400;font-size:14px;background:linear-gradient(135deg,var(--P),var(--L));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">✨</s>';
+  const e=db.entries[t];
+  const p=e?.scorePhys||0,m=e?.scoreMent||0,l=e?.scoreLife||0;
+  document.getElementById('rnP').textContent=p;document.getElementById('rnM').textContent=m;document.getElementById('rnL').textContent=l;
+  setR('rP',p/30*100);setR('rM',m/30*100);setR('rL',l/30*100);
+  document.getElementById('sT').textContent=p+m+l;
+  document.getElementById('sS').textContent=stk(db);
+  document.getElementById('sA').textContent=wAvg(db);
+  const dates=Object.keys(db.entries).sort().reverse().slice(0,6);
+  const rc=document.getElementById('rl');
+  if(!dates.length){rc.innerHTML='还没有记录 🌟';return}
+  rc.innerHTML=dates.map(d=>{const en=db.entries[d];return '<div class="ri-item"><span class="rd">'+d+'</span><span class="rs">'+((en.scorePhys||0)+(en.scoreMent||0)+(en.scoreLife||0))+'/300'+(en.mood?' · '+en.mood:'')+'</span></div>'}).join('');
+}
+function setR(id,p){const c=document.getElementById(id);c.style.strokeDashoffset=Math.max(0,Math.min(100,100-p))}
+function stk(db){let s=0;const d=new Date();while(1){const e=db.entries[d.toISOString().slice(0,10)];if(e&&(e.scorePhys>0||e.scoreMent>0||e.scoreLife>0||e.mood)){s++;d.setDate(d.getDate()-1)}else break}return s}
+function wAvg(db){const n=new Date();const a=[];for(let i=0;i<7;i++){const d=new Date(n);d.setDate(d.getDate()-i);const e=db.entries[d.toISOString().slice(0,10)];if(e)a.push((e.scorePhys||0)+(e.scoreMent||0)+(e.scoreLife||0))}return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0}
+
+// ============================== DAILY ==============================
+function rDL(){
+  const db=ld(),t=td();
+  document.getElementById('dt').textContent='📝 '+tcn();
+  document.getElementById('dsb').textContent='三维度 /300 评分';
+  const e=db.entries[t]||{};
+  const todos=e.morningTodos||[];
+  const mc=document.getElementById('ml');
+  if(!todos.length)mc.innerHTML='<div style="font-size:11px;color:var(--t3);padding:5px 0">写下今天最重要的三件事</div>';
+  else mc.innerHTML=todos.map((todo,i)=>'<div class="ti"><input type="checkbox"'+(todo.done?' checked':'')+' data-todo="'+i+'"><span class="tt'+(todo.done?' d':'')+'">'+todo.text+'</span>'+(todo.dim?'<span class="bdg bdg-'+todo.dim[0]+'">'+dimL(todo.dim)+'</span>':'')+'</div>').join('');
+  // bind checkbox events
+  document.querySelectorAll('#ml input[type=checkbox]').forEach(el=>el.addEventListener('change',function(){const db2=ld(),t2=td(),i=parseInt(this.dataset.todo);if(db2.entries[t2]?.morningTodos?.[i]){db2.entries[t2].morningTodos[i].done=this.checked;sd(db2);rDL()}}));
+  const logs=e.logs||[];
+  const lc=document.getElementById('ll');
+  if(!logs.length)lc.innerHTML='<div style="font-size:11px;color:var(--t3);padding:5px 0">记录此刻</div>';
+  else lc.innerHTML=logs.map(l=>'<div class="le"><span class="tm">'+l.time+'</span>'+esc(l.text)+'</div>').join('');
+  const sliP=document.querySelector('.sliP');const sliM=document.querySelector('.sliM');const sliL=document.querySelector('.sliL');
+  if(sliP){sliP.value=e.scorePhys||0;sliM.value=e.scoreMent||0;sliL.value=e.scoreLife||0}
+  document.getElementById('svP').textContent=e.scorePhys||0;
+  document.getElementById('svM').textContent=e.scoreMent||0;
+  document.getElementById('svL').textContent=e.scoreLife||0;
+  uS();
+  document.getElementById('em').value=e.mood||'';
+  document.getElementById('es').value=e.streak||stk(db);
+  document.getElementById('eg').value=e.gratitude||'';
+  document.getElementById('ei').value=e.insight||'';
+  // CBT distortions
+  document.querySelectorAll('.cb-d').forEach(function(el){el.checked=false});
+  if(e.cbDistortions){e.cbDistortions.forEach(function(v){document.querySelectorAll('.cb-d').forEach(function(el){if(el.value===v)el.checked=true})})}
+  document.getElementById('cbAlt').value=e.cbAlt||'';
+  // VIA strength
+  if(e.viaStrength){document.getElementById('viaStrength').value=e.viaStrength}else{document.getElementById('viaStrength').value=''}
+  // Show CBT alt if any checked
+  var hasChecked=false;document.querySelectorAll('.cb-d:checked').forEach(function(){hasChecked=true});
+  document.getElementById('cbAltSuggestion').style.display=hasChecked?'block':'none';
+}
+function esc(s){if(!s)return'';return s.replace(/[<>&]/g,c=>'&#'+c.charCodeAt(0)+';')}
+
+// Score slider handlers
+document.addEventListener('input',function(e){
+  if(e.target.classList.contains('sliP')){document.getElementById('svP').textContent=e.target.value;uS()}
+  else if(e.target.classList.contains('sliM')){document.getElementById('svM').textContent=e.target.value;uS()}
+  else if(e.target.classList.contains('sliL')){document.getElementById('svL').textContent=e.target.value;uS()}
+});
+function uS(){const p=parseInt(document.querySelector('.sliP')?.value||0),m=parseInt(document.querySelector('.sliM')?.value||0),l=parseInt(document.querySelector('.sliL')?.value||0);document.getElementById('stP').textContent=Math.round((p+m+l)/90*300)}
+
+// Button bindings
+document.addEventListener('DOMContentLoaded',function(){
+  document.getElementById('btnAddTodo').addEventListener('click',function(){
+    const t=prompt('要事描述（可加 [phys/ment/life]）：');if(!t)return;
+    const db=ld(),td2=td();if(!db.entries[td2])db.entries[td2]={};if(!db.entries[td2].morningTodos)db.entries[td2].morningTodos=[];
+    let dim='';const cl=t.replace(/\[(phys|ment|life|身体|心智|生活)\]/g,function(m,cap){dim={phys:'phys',ment:'ment',life:'life',身体:'phys',心智:'ment',生活:'life'}[cap]||'';return''}).trim();
+    db.entries[td2].morningTodos.push({text:cl||t,dim,done:false});sd(db);rDL();
+  });
+  document.getElementById('btnSaveM').addEventListener('click',function(){tt('✅ 已保存')});
+  document.getElementById('btnLog').addEventListener('click',function(){const i=document.getElementById('li'),t=i.value.trim();if(!t)return;const db=ld(),td2=td();if(!db.entries[td2])db.entries[td2]={};if(!db.entries[td2].logs)db.entries[td2].logs=[];const n=new Date();db.entries[td2].logs.push({time:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),text:t});sd(db);i.value='';rDL()});
+  document.getElementById('li').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('btnLog').click()}});
+  document.getElementById('btnSaveE').addEventListener('click',function(){const db=ld(),t=td();if(!db.entries[t])db.entries[t]={};db.entries[t].scorePhys=parseInt(document.querySelector('.sliP')?.value||0);db.entries[t].scoreMent=parseInt(document.querySelector('.sliM')?.value||0);db.entries[t].scoreLife=parseInt(document.querySelector('.sliL')?.value||0);db.entries[t].mood=document.getElementById('em').value.trim();db.entries[t].streak=parseInt(document.getElementById('es').value)||0;db.entries[t].gratitude=document.getElementById('eg').value.trim();db.entries[t].insight=document.getElementById('ei').value.trim();
+    // CBT distortions
+    var cbCbs=[];document.querySelectorAll('.cb-d:checked').forEach(function(el){cbCbs.push(el.value)});db.entries[t].cbDistortions=cbCbs;
+    db.entries[t].cbAlt=document.getElementById('cbAlt').value.trim();
+    db.entries[t].viaStrength=document.getElementById('viaStrength').value;
+    db.entries[t].updated=t;sd(db);tt('🌙 已保存！');rD()});
+  document.getElementById('btnExpD').addEventListener('click',expD);
+  document.getElementById('btnAM').addEventListener('click',function(){go('daily');setTimeout(function(){document.querySelector('.ds.m')?.scrollIntoView({behavior:'smooth'})},200);tt('🌅 今日我当行何善事？')});
+  document.getElementById('btnPM').addEventListener('click',function(){go('daily');setTimeout(function(){document.querySelector('.ds.e')?.scrollIntoView({behavior:'smooth'})},200);tt('🌙 今日我行了何善事？')});
+
+  // Analysis
+  document.getElementById('btnAnaImport').addEventListener('click',function(){go('ob');tt('请先在 OB 页面连接仓库')});
+  document.getElementById('btnAnaImport2').addEventListener('click',function(){go('ob');tt('请先在 OB 页面连接仓库')});
+  document.getElementById('btnAnaRefresh').addEventListener('click',runAnalysis);
+
+  // OB
+  document.getElementById('btnObConn').addEventListener('click',connOB);
+  document.getElementById('btnObDisc').addEventListener('click',discOB);
+  document.getElementById('btnObImport').addEventListener('click',importFromOB);
+
+  // Import
+  document.getElementById('impF').addEventListener('change',function(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=function(ev){try{sd(JSON.parse(ev.target.result));tt('✅ 导入成功');rD()}catch(err){tt('❌ 文件错误')}};r.readAsText(f);e.target.value=''});
+
+  // CBT distortion change handler
+  document.querySelectorAll('.cb-d').forEach(function(el){el.addEventListener('change',function(){var hasCb=false;document.querySelectorAll('.cb-d:checked').forEach(function(){hasCb=true});document.getElementById('cbAltSuggestion').style.display=hasCb?'block':'none'})});
+
+  // Mindfulness breathing
+  document.getElementById('btnMindfulness').addEventListener('click',function(){var p=document.getElementById('mindfulnessPanel');p.style.display=p.style.display==='none'?'block':'none'});
+  document.getElementById('btnStartBreath').addEventListener('click',function(){
+    var phases=['吸气','屏息','呼气'];var durations=[4,7,8];var rounds=3;var currentRound=0;var phaseIdx=0;
+    var display=document.getElementById('breathDisplay');var progress=document.getElementById('breathProgress');
+    display.style.color='var(--C)';progress.textContent='';
+    function nextStep(){
+      if(phaseIdx>=3){phaseIdx=0;currentRound++;if(currentRound>=rounds){display.textContent='✅ 完成';progress.textContent='很棒！感受身体的变化';display.style.color='var(--M)';return}}
+      display.textContent=phases[phaseIdx];
+      progress.textContent='第 '+(currentRound+1)+'/'+rounds+' 轮 · '+(phaseIdx+1)+'/3 阶段';
+      display.style.color=phaseIdx===0?'var(--C)':phaseIdx===1?'var(--A)':'var(--L)';
+      setTimeout(function(){phaseIdx++;nextStep()},durations[phaseIdx]*1000);
+    }
+    nextStep();
+  });
+
+  rD();
+});
+document.addEventListener('click',function(e){const btn=e.target.closest('.oei .oa button');if(btn){const idx=parseInt(btn.dataset.idx);const type=btn.dataset.type;if(!isNaN(idx)){if(type==='copy'){const actions=[expD,expW,expG,expDec,expJSON];if(actions[idx])actions[idx]()}else if(type==='ob'){const obs=[function(){writeOB('daily')},function(){writeOB('weekly')},function(){writeOB('goals')},function(){writeOB('decisions')},function(){writeOB('all')}];if(obs[idx])obs[idx]()}}}});
+
+// ============================== EXPORT MD ==============================
+function expD(){
+  const db=ld(),t=td(),e=db.entries[t];if(!e){tt('⚠️ 今日无数据');return}
+  const p=e.scorePhys||0,m=e.scoreMent||0,l=e.scoreLife||0,tot=Math.round((p+m+l)/90*300);
+  const todos=e.morningTodos||[],logs=e.logs||[];
+  let md='---\ncreated: '+t+'\ntype: daily\nscore_phys: '+p+'\nscore_ment: '+m+'\nscore_life: '+l+'\nscore_total: '+tot+'\nmood: "'+(e.mood||'')+'"\ntags: [daily, life-guide]\n---\n\n# '+t+' 日志\n\n## 🌅 晨间\n';
+  todos.forEach(function(todo){md+='- ['+(todo.done?'x':' ')+'] '+todo.text+'\n'});
+  md+='\n## 📝 记录\n';
+  logs.forEach(function(l2){md+='- `'+l2.time+'` '+l2.text+'\n'});
+  md+='\n## 🌙 晚间\n| 维度 | 得分 |\n|------|------|\n| 🔵 身体 | '+p+'/30 |\n| 🟢 心智 | '+m+'/30 |\n| 🟠 生活 | '+l+'/30 |\n| **总分** | **'+tot+'/300** |\n\n情绪: '+(e.mood||'—')+'\n感恩: '+(e.gratitude||'—')+'\n领悟: '+(e.insight||'—')+'\n';
+  cpDL(md,'journal/'+t.slice(0,4)+'/'+t.slice(5,7)+'/'+t+'.md');
+}
+
+function expW(){
+  const db=ld(),n=new Date(),wid=wn(n);
+  const wg=document.getElementById('wg')?.value?.trim()||'',wb2=document.getElementById('wb')?.value?.trim()||'',wn2=document.getElementById('wn')?.value?.trim()||'';
+  let md='---\ncreated: '+td()+'\ntype: weekly\nweek: '+wid+'\ntags: [weekly, life-guide]\n---\n\n# 周回顾 — '+wid+'\n\n## ✅ 做得好\n'+wg+'\n\n## 🚧 受阻\n'+wb2+'\n\n## 🎯 下周重点\n'+wn2+'\n';
+  cpDL(md,'weekly/'+wid+'.md');
+}
+
+function expG(){const db=ld(),y=new Date().getFullYear();const g=db.goals[String(y)]||{phys:[],ment:[],life:[]};let md='# '+y+' 年度目标\n\n## 🔵 身体\n';g.phys.forEach(function(x){md+='- [ ] '+x.title+(x.measure?' ('+x.measure+')':'')+' — '+x.progress+'%\n'});md+='\n## 🟢 心智\n';g.ment.forEach(function(x){md+='- [ ] '+x.title+(x.measure?' ('+x.measure+')':'')+' — '+x.progress+'%\n'});md+='\n## 🟠 生活\n';g.life.forEach(function(x){md+='- [ ] '+x.title+(x.measure?' ('+x.measure+')':'')+' — '+x.progress+'%\n'});cpDL(md,'goals/'+y+'.md')}
+function expDec(){const db=ld(),dec=db.decisions||[];let md='# 决策记录\n\n';dec.forEach(function(d,i){md+='## '+(i+1)+'. '+(d.title||'未命名')+'\n- 状态: '+(d.status==='done'?'✅ 已决定':'🔄 待决定')+'\n- 创建: '+(d.date||'')+'\n- 背景: '+(d.context||'')+'\n- 标准: '+(d.criteria||'')+'\n\n'});cpDL(md,'decisions/index.md')}
+
+function cpDL(content,filename){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(content).then(function(){tt('📋 已复制到剪贴板')})['catch'](function(){dlF(content,filename)})}else dlF(content,filename)
+}
+function dlF(content,f){const blob=new Blob([content],{type:'text/markdown;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=f.split('/').pop();a.click();URL.revokeObjectURL(url);tt('📄 已下载')}
+
+// ============================== OBSIDIAN ==============================
+let obH=null;
+async function connOB(){
+  try{
+    if(!window.showDirectoryPicker){
+      tt('⚠️ 此功能需要 HTTPS 或 localhost 环境');
+      document.getElementById('obFP').textContent='文件协议限制：请用 VS Code Live Server 打开';
+      return;
+    }
+    obH=await window.showDirectoryPicker({mode:'readwrite'});
+    document.getElementById('obFP').textContent=obH.name;
+    document.getElementById('obS').classList.add('conn');
+    tt('✅ 已连接 '+obH.name);
+    rOB();
+  }catch(e){}
+}
+function discOB(){obH=null;document.getElementById('obS').classList.remove('conn');tt('🔌 已断开');rOB()}
+
+function rOB(){const c=!!obH;document.getElementById('obS').classList.toggle('conn',c);if(c)document.getElementById('obFP').textContent=obH.name;rOBL()}
+
+function rOBL(){
+  const items=[
+    {ic:'📝',t:'今日日志',d:'journal/YYYY-MM-DD.md'},
+    {ic:'📊',t:'本周回顾',d:'weekly/YYYY-WW.md'},
+    {ic:'🎯',t:'年度目标',d:'goals/YYYY.md'},
+    {ic:'⚖️',t:'决策记录',d:'decisions/index.md'},
+    {ic:'📦',t:'全部数据',d:'backup.json'},
+  ];
+  const c=document.getElementById('obEL');
+  c.innerHTML=items.map(function(item,i){return '<div class="oei"><div class="oi2"><div class="ot">'+item.ic+' '+item.t+'</div><div class="od2">'+item.d+'</div></div><div class="oa"><button class="btn btn-sm btn-g" data-idx="'+i+'" data-type="copy">📄</button>'+(obH?'<button class="btn btn-sm btn-p" data-idx="'+i+'" data-type="ob">💾 写入</button>':'')+'</div></div>'}).join('');
+  // Bind export buttons
+  c.querySelectorAll('[data-type="copy"]').forEach(function(btn){btn.addEventListener('click',function(){const actions=[expD,expW,expG,expDec,expJSON];const i=parseInt(this.dataset.idx);if(actions[i])actions[i]()})});
+  c.querySelectorAll('[data-type="ob"]').forEach(function(btn){btn.addEventListener('click',function(){const types=['daily','weekly','goals','decisions','all'];writeOB(types[parseInt(this.dataset.idx)])})});
+}
+
+async function ensDir(path){if(!obH)return null;const parts=path.split('/');let dir=obH;for(const p of parts){if(!p)continue;try{dir=await dir.getDirectoryHandle(p)}catch{try{dir=await dir.getDirectoryHandle(p,{create:true})}catch{return null}}}return dir}
+async function wfOB(path,content){if(!obH){tt('⚠️ 未连接')}try{const parts=path.split('/');const fn=parts.pop();const pd=parts.length?await ensDir(parts.join('/')):obH;if(!pd)return false;const fh=await pd.getFileHandle(fn,{create:true});const w=await fh.createWritable();await w.write(content);await w.close();return true}catch(e){return false}}
+
+async function writeOB(type){
+  const db=ld(),t=td();let ok=false;
+  if(type==='daily'){
+    const e=db.entries[t];if(!e){tt('⚠️ 无数据');return}
+    const p=e.scorePhys||0,m=e.scoreMent||0,l=e.scoreLife||0,tot=Math.round((p+m+l)/90*300);
+    const todos=e.morningTodos||[],logs=e.logs||[];
+    let md='---\ncreated: '+t+'\ntype: daily\nscore_phys: '+p+'\nscore_ment: '+m+'\nscore_life: '+l+'\nscore_total: '+tot+'\nmood: "'+(e.mood||'')+'"\ntags: [daily, life-guide]\n---\n\n# '+t+' 日志\n\n## 🌅 晨间\n';
+    todos.forEach(function(todo){md+='- ['+(todo.done?'x':' ')+'] '+todo.text+'\n'});
+    md+='\n## 📝 记录\n';logs.forEach(function(l2){md+='- `'+l2.time+'` '+l2.text+'\n'});
+    md+='\n## 🌙 晚间\n| 维度 | 得分 |\n|------|------|\n| 🔵 身体 | '+p+'/30 |\n| 🟢 心智 | '+m+'/30 |\n| 🟠 生活 | '+l+'/30 |\n| **总分** | **'+tot+'/300** |\n\n情绪: '+(e.mood||'—')+'\n感恩: '+(e.gratitude||'—')+'\n领悟: '+(e.insight||'—')+'\n';
+    ok=await wfOB('life-guide/journal/'+t.slice(0,4)+'/'+t.slice(5,7)+'/'+t+'.md',md);
+  }else if(type==='weekly'){
+    const wid=wn(new Date());
+    const wg=document.getElementById('wg')?.value?.trim()||'',wb2=document.getElementById('wb')?.value?.trim()||'',wn2=document.getElementById('wn')?.value?.trim()||'';
+    let md='---\ncreated: '+t+'\ntype: weekly\nweek: '+wid+'\ntags: [weekly, life-guide]\n---\n\n# 周回顾 — '+wid+'\n\n## ✅ 做得好\n'+wg+'\n\n## 🚧 受阻\n'+wb2+'\n\n## 🎯 下周重点\n'+wn2+'\n';
+    ok=await wfOB('life-guide/weekly/'+wid+'.md',md);
+  }else if(type==='goals'){const y=new Date().getFullYear();const g=db.goals[String(y)]||{phys:[],ment:[],life:[]};let md='---\ncreated: '+t+'\ntype: goals\nyear: '+y+'\ntags: [goals, life-guide]\n---\n\n# '+y+' 年度目标\n\n## 🔵 身体\n';g.phys.forEach(function(x){md+='- [ ] '+x.title+(x.measure?' ('+x.measure+')':'')+' — '+(x.progress||0)+'%\n'});md+='\n## 🟢 心智\n';g.ment.forEach(function(x){md+='- [ ] '+x.title+(x.measure?' ('+x.measure+')':'')+' — '+(x.progress||0)+'%\n'});md+='\n## 🟠 生活\n';g.life.forEach(function(x){md+='- [ ] '+x.title+(x.measure?' ('+x.measure+')':'')+' — '+(x.progress||0)+'%\n'});ok=await wfOB('life-guide/goals/'+y+'.md',md)}
+  else if(type==='decisions'){const dec=db.decisions||[];let md='---\ncreated: '+t+'\ntype: decision-index\ntags: [decisions, life-guide]\n---\n\n# 决策记录\n\n';dec.forEach(function(d,i){md+='## '+(i+1)+'. '+(d.title||'未命名')+'\n- 状态: '+(d.status==='done'?'✅ 已决定':'🔄 待决定')+'\n- 创建: '+(d.date||'')+'\n- 截至: '+(d.deadline||'无')+'\n- 背景: '+(d.context||'')+'\n- 标准: '+(d.criteria||'')+'\n\n'});ok=await wfOB('life-guide/decisions/index.md',md)}
+  else if(type==='all'){ok=await wfOB('life-guide/lifeguide-backup-'+t+'.json',JSON.stringify(db,null,2))}
+  if(ok)tt('✅ 已写入 OB！');else tt('⚠️ 写入失败')
+}
+
+// ============================== IMPORT FROM OBSIDIAN ==============================
+async function importFromOB(){
+  if(!obH){tt('⚠️ 请先连接仓库');return}
+  const res=document.getElementById('obImportResult');
+  res.textContent='正在扫描...';let count=0;const db=ld();
+  try{
+    try{
+      const lg=await obH.getDirectoryHandle('life-guide');
+      const jd=await lg.getDirectoryHandle('journal');
+      for await(const [yn,yd] of jd.entries()){
+        if(yd.kind!='directory')continue;
+        for await(const [mn,md] of yd.entries()){
+          if(md.kind!='directory')continue;
+          for await(const [fn,fd] of md.entries()){
+            if(fd.kind!='file'||!fn.endsWith('.md'))continue;
+            const dm=fn.match(/^(\d{4}-\d{2}-\d{2})\.md$/);if(!dm||db.entries[dm[1]])continue;
+            parseLifeGuideMD(dm[1],await(await fd.getFile()).text(),db);count++;
+          }
+        }
+      }
+    }catch(e){}
+
+    try{
+      const dd=await obH.getDirectoryHandle('日记');
+      for await(const [fn,fd] of dd.entries()){
+        if(fd.kind!='file'||!fn.endsWith('.md'))continue;
+        const dm=fn.match(/^(\d{4}-\d{2}-\d{2})\.md$/);if(!dm||db.entries[dm[1]])continue;
+        parseDiaryCN(dm[1],await(await fd.getFile()).text(),db);count++;
+      }
+    }catch(e){}
+
+    if(count===0){
+      for await(const [fn,fd] of obH.entries()){
+        if(fd.kind!='file'||!fn.endsWith('.md'))continue;
+        const dm=fn.match(/^(\d{4}-\d{2}-\d{2})\.md$/);if(!dm||db.entries[dm[1]])continue;
+        parseDiaryCN(dm[1],await(await fd.getFile()).text(),db);count++;
+      }
+    }
+
+    if(count===0){
+      res.textContent='⚠️ 未找到日记';
+      return;
+    }
+    sd(db);
+    res.textContent='✅ 导入 '+count+' 条日记';
+    tt('📥 已导入 '+count+' 条');
+    go('ana');
+    runAnalysis();
+  }catch(e){
+    res.textContent='❌ 失败: '+e.message;
+  }
+}
+
+// Parse life-guide frontmatter format
+function parseLifeGuideMD(date,text,db){
+  const fm=text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)/);if(!fm)return;
+  const f=fm[1],b=fm[2];
+  const sp=parseInt((f.match(/score_phys:\s*(\d+)/)||[])[1])||0;
+  const sm=parseInt((f.match(/score_ment:\s*(\d+)/)||[])[1])||0;
+  const sl=parseInt((f.match(/score_life:\s*(\d+)/)||[])[1])||0;
+  const mood=(f.match(/mood:\s*"([^"]*)"/)||[])[1]||'';
+  const todos=[];const tr=/-\s+\[([ x])\]\s+(.+)/g;let m;while((m=tr.exec(b))!==null)todos.push({text:m[2].trim(),done:m[1]==='x',dim:''});
+  const logs=[];const lr=/`(\d{2}:\d{2})`\s+(.+)/g;let m2;while((m2=lr.exec(b))!==null)logs.push({time:m2[1],text:m2[2].trim()});
+  const g=(b.match(/感恩[：:]\s*(.+)/)||[])[1]||'';const ins=(b.match(/领悟[：:]\s*(.+)/)||[])[1]||'';
+  db.entries[date]={scorePhys:sp,scoreMent:sm,scoreLife:sl,mood,gratitude:g.trim(),insight:ins.trim(),morningTodos:todos,logs:logs,updated:date,imported:true};
+}
+
+// Parse Chinese 三段式 diary format
+function parseDiaryCN(date,text,db){
+  if(!text||text.trim().length<10)return; // skip empty
+  const moods=['自责','愧疚','焦虑','烦躁','后悔','迷茫','疲惫','无力','伤心','沮丧','空虚','后怕','自我鄙视',
+    '平静','开心','充实','满足','感恩','愉悦','轻松','专注','无聊','愤怒','委屈','寂寞','期待','希望'];
+  const found=moods.filter(function(w){return text.includes(w)});
+  const mood=found.join(',');
+
+  const logs=[];const lr=/^\s*\d+\.\s*(?:(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})|(\d{2}:\d{2})|(\d{1,2}点))\s+(.+)/gm;let m;
+  while((m=lr.exec(text))!==null)logs.push({time:m[1]||m[2]||m[3],text:(m[4]||'').trim()});
+  if(!logs.length){const lr2=/^\s*\d+\.\s+([^。]+。)/gm;while((m=lr2.exec(text))!==null)logs.push({time:'',text:m[1].trim()})}
+
+  let sp=0,sm=0,sl=0;
+  if(/练|跑|健身|深蹲|卧推|引体|有氧|力竭|背疼|拉伤|运动/.test(text))sp+=15;
+  if(/饮食|吃|蛋白|碳水|水/.test(text))sp+=8;
+  if(/失眠|睡不着|起不了床|熬夜|凌晨/.test(text))sp-=2;
+  if(/睡|休息|恢复|睡眠/.test(text))sp+=5;
+  sp=Math.max(0,Math.min(30,sp+Math.floor(Math.random()*3)));
+
+  if(/学习|读书|阅读|Anki|卡片笔记|课程|会计|知识/.test(text))sm+=15;
+  if(/反思|分析|意识到|发现|思考/.test(text))sm+=8;
+  if(/工作|项目|预算|系统|审计|检查/.test(text))sm+=10;
+  sm=Math.max(0,Math.min(30,sm+Math.floor(Math.random()*3)));
+
+  if(/家庭|某人|老妈|老婆|妻子|家人|试管/.test(text))sl+=12;
+  if(/社交|朋友|同事|婚礼|人/.test(text))sl+=8;
+  if(/买|消费|礼[物物]/.test(text))sl+=5;
+  sl=Math.max(0,Math.min(30,sl+Math.floor(Math.random()*3)));
+
+  const grMatch=text.match(/(开心|感恩|幸运|感谢)[^。]*。/);const gratitude=grMatch?grMatch[0]:'';
+  const insMatch=text.match(/(意识到|发现|明白|领悟|学到)[^。]*。/);const insight=insMatch?insMatch[0]:'';
+  db.entries[date]={scorePhys:sp,scoreMent:sm,scoreLife:sl,mood,gratitude,insight,morningTodos:[],logs,updated:date,imported:true};
+}
+
+// ============================== SCIENTIFIC ANALYSIS ==============================
+function rA(){
+  const db=ld();const entries=Object.keys(db.entries);
+  if(entries.length<2){document.getElementById('anaEmpty').style.display='block';document.getElementById('anaContent').style.display='none';return}
+  document.getElementById('anaEmpty').style.display='none';document.getElementById('anaContent').style.display='block';
+  runAnalysis();
+}
+
+function runAnalysis(){
+  const db=ld();const entries=Object.keys(db.entries).sort();
+  if(entries.length<2){tt('⚠️ 数据不足，需要至少2条记录');return}
+
+  // Prepare data
+  const vals=entries.map(function(d){const e=db.entries[d];return{date:d,phys:e.scorePhys||0,ment:e.scoreMent||0,life:e.scoreLife||0,total:(e.scorePhys||0)+(e.scoreMent||0)+(e.scoreLife||0),mood:e.mood||'',logs:e.logs||[],insight:e.insight||''}});
+  const totalScores=vals.map(function(v){return v.total});
+  const avg=totalScores.reduce(function(a,b){return a+b},0)/totalScores.length;
+  const max=Math.max.apply(null,totalScores);
+  const min=Math.min.apply(null,totalScores);
+  const recent=vals.slice(-7);
+  const trend=recent.length>=2?(recent[recent.length-1].total-recent[0].total)/recent[0].total*100:0;
+
+  // Overview banner
+  document.getElementById('anaSpan').textContent=entries[0]+' ~ '+entries[entries.length-1];
+  document.getElementById('anaTotal').textContent=entries.length;
+  document.getElementById('anaAvg').textContent=avg.toFixed(1);
+  const avgP=vals.reduce(function(s,v){return s+v.phys},0)/vals.length;
+  const avgM=vals.reduce(function(s,v){return s+v.ment},0)/vals.length;
+  const avgL=vals.reduce(function(s,v){return s+v.life},0)/vals.length;
+  const dims=[{n:'🔵 身体',v:avgP,c:'var(--P)'},{n:'🟢 心智',v:avgM,c:'var(--M)'},{n:'🟠 生活',v:avgL,c:'var(--L)'}];
+  dims.sort(function(a,b){return b.v-a.v});
+  document.getElementById('anaBestDim').innerHTML='<span style="color:'+dims[0].c+'">'+dims[0].n+'</span>';
+
+  // Stats grid (6 boxes)
+  const negDays=vals.filter(function(v){const m=v.mood;return m&&(['自责','愧疚','焦虑','烦躁','后悔','迷茫','疲惫','无力','伤心','沮丧','后怕','自我鄙视'].some(function(k){return m.includes(k)}))}).length;
+  const posDays=vals.filter(function(v){const m=v.mood;return m&&(['平静','开心','充实','满足','感恩','愉悦','轻松','专注'].some(function(k){return m.includes(k)}))}).length;
+  document.getElementById('anaStats').innerHTML=
+    '<div class="asb"><div class="v" style="color:var(--A)">'+avg.toFixed(1)+'</div><div class="l">总平均分</div></div>'+
+    '<div class="asb"><div class="v" style="color:var(--M)">'+max+'</div><div class="l">最高分</div></div>'+
+    '<div class="asb"><div class="v" style="color:var(--R)">'+min+'</div><div class="l">最低分</div></div>'+
+    '<div class="asb"><div class="v" style="color:'+(trend>=0?'var(--M)':'var(--R)')+'">'+(trend>=0?'↑+':'↓')+Math.abs(trend).toFixed(0)+'%</div><div class="l">近7日趋势</div></div>'+
+    '<div class="asb"><div class="v" style="color:var(--C)">'+posDays+'</div><div class="l">积极情绪日</div></div>'+
+    '<div class="asb"><div class="v" style="color:var(--R)">'+negDays+'</div><div class="l">消极情绪日</div></div>';
+
+  // Emotion analysis
+  const moodMap={};
+  vals.forEach(function(v){
+    if(v.mood){
+      var parts=v.mood.split(',');
+      for(var mi=0;mi<parts.length;mi++){
+        var t=parts[mi].trim();
+        if(t){
+          if(moodMap[t]){moodMap[t]++}else{moodMap[t]=1}
+        }
+      }
+    }
+  });
+  const moodKeywords=['自责','愧疚','焦虑','烦躁','后悔','迷茫','疲惫','无力','伤心','沮丧','空虚','后怕','自我鄙视','平静','开心','充实','满足','感恩','愉悦','轻松','专注','无聊','愤怒','委屈','寂寞','期待','希望','烦躁','担心','恐惧','犹豫','拖延'];
+  vals.forEach(function(v){
+    for(var li=0;li<v.logs.length;li++){
+      var logText=v.logs[li].text;
+      for(var ki=0;ki<moodKeywords.length;ki++){
+        var kw=moodKeywords[ki];
+        if(logText.indexOf(kw)>=0){
+          if(moodMap[kw]){moodMap[kw]++}else{moodMap[kw]=1}
+        }
+      }
+    }
+  });
+  
+  const moodSorted=Object.keys(moodMap).sort(function(a,b){return moodMap[b]-moodMap[a]});
+  const moodTotal=moodSorted.reduce(function(s,k){return s+moodMap[k]},0);
+  const md=document.getElementById('anaMoodDisplay');
+  if(moodSorted.length>0){
+    const maxMood=Math.max.apply(null,moodSorted.map(function(k){return moodMap[k]}));
+    md.innerHTML=moodSorted.slice(0,12).map(function(k){const p=moodMap[k]/maxMood;const isNeg=['自责','愧疚','焦虑','烦躁','后悔','迷茫','疲惫','无力','伤心','沮丧','空虚','后怕','自我鄙视','无聊','愤怒','委屈','恐惧','拖延','担心'].includes(k);return '<span style="display:inline-block;margin:3px 5px;padding:'+(3+p*6)+'px '+(8+p*12)+'px;border-radius:16px;font-size:'+(11+p*6)+'px;font-weight:'+(p>0.7?'700':'500')+';background:'+(isNeg?'var(--Rb)':'var(--Mb)')+';color:'+(isNeg?'var(--R)':'var(--M)')+';transition:var(--tr)">'+k+'<span style="opacity:0.6;margin-left:4px;font-size:'+(9+p*3)+'px">'+moodMap[k]+'</span></span>'}).join('');
+    const topMood=moodSorted[0];
+    let mi='<strong>📌 核心情绪标签：</strong>「'+topMood+'」出现频率最高（'+moodMap[topMood]+'/'+moodTotal+'）';
+    if(['平静','充实','开心','满足','感恩'].includes(topMood))mi+=' ✅ 积极信号，生活方式与内心状态匹配良好';
+    else if(['自责','愧疚','焦虑','疲惫','无力','后怕','自我鄙视'].includes(topMood))mi+=' ⚠️ 这是需要关注的信号，建议回顾触发情境';
+    document.getElementById('moodInsight').innerHTML=mi;document.getElementById('moodInsight').style.display='block';
+  }else{md.innerHTML='<div style="font-size:12px;color:var(--t3)">暂无情绪数据</div>';document.getElementById('moodInsight').style.display='none'}
+
+  // Dimension distribution bars
+  const pBins=[0,0,0];const mBins=[0,0,0];const lBins=[0,0,0];
+  vals.forEach(function(v){if(v.phys<=10)pBins[0]++;else if(v.phys<=20)pBins[1]++;else pBins[2]++;
+    if(v.ment<=10)mBins[0]++;else if(v.ment<=20)mBins[1]++;else mBins[2]++;
+    if(v.life<=10)lBins[0]++;else if(v.life<=20)lBins[1]++;else lBins[2]++});
+  const maxBin=Math.max.apply(null,pBins.concat(mBins).concat(lBins))||1;
+  document.getElementById('anaDimBars').innerHTML=
+    '<div><div style="font-size:11px;font-weight:600;color:var(--P);margin-bottom:4px">🔵 身体</div><div style="font-size:10px;color:var(--t3)">低 中 高</div>'+
+    pBins.map(function(v){return '<div style="display:flex;align-items:center;gap:4px;margin:3px 0"><div style="height:12px;width:'+(v/maxBin*100)+'%;background:var(--P);border-radius:3px;transition:width 0.6s"></div><span style="font-size:10px;color:var(--t2)">'+v+'</span></div>'}).join('')+'</div>'+
+    '<div><div style="font-size:11px;font-weight:600;color:var(--M);margin-bottom:4px">🟢 心智</div><div style="font-size:10px;color:var(--t3)">低 中 高</div>'+
+    mBins.map(function(v){return '<div style="display:flex;align-items:center;gap:4px;margin:3px 0"><div style="height:12px;width:'+(v/maxBin*100)+'%;background:var(--M);border-radius:3px;transition:width 0.6s"></div><span style="font-size:10px;color:var(--t2)">'+v+'</span></div>'}).join('')+'</div>'+
+    '<div><div style="font-size:11px;font-weight:600;color:var(--L);margin-bottom:4px">🟠 生活</div><div style="font-size:10px;color:var(--t3)">低 中 高</div>'+
+    lBins.map(function(v){return '<div style="display:flex;align-items:center;gap:4px;margin:3px 0"><div style="height:12px;width:'+(v/maxBin*100)+'%;background:var(--L);border-radius:3px;transition:width 0.6s"></div><span style="font-size:10px;color:var(--t2)">'+v+'</span></div>'}).join('')+'</div>';
+
+  // Trend chart - last 14 days with dimension breakdown
+  const last14=vals.slice(-14);
+  const maxScore=Math.max(90,Math.max.apply(null,last14.map(function(v){return v.total})));
+  const tDiv=document.getElementById('anaTrend');
+  tDiv.innerHTML='';
+  last14.forEach(function(v){
+    const g=document.createElement('div');g.style.cssText='flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;height:100%;justify-content:flex-end';
+    const w=document.createElement('div');w.style.cssText='display:flex;justify-content:center;gap:1px;align-items:flex-end;width:100%;flex:1';
+    const addBar=function(h,cl,tt){const b=document.createElement('div');b.style.cssText='width:5px;border-radius:2px 2px 0 0;min-height:2px;height:'+Math.max(h,2)+'px;background:'+cl+';transition:height 0.5s';b.title=tt;w.appendChild(b)};
+    addBar(v.phys/maxScore*100,'var(--P)','身体:'+v.phys);
+    addBar(v.ment/maxScore*100,'var(--M)','心智:'+v.ment);
+    addBar(v.life/maxScore*100,'var(--L)','生活:'+v.life);
+    g.appendChild(w);const lb=document.createElement('div');lb.style.cssText='font-size:8px;color:var(--t3)';lb.textContent=v.date.slice(5);g.appendChild(lb);
+    tDiv.appendChild(g);
+  });
+  document.getElementById('legP').textContent=avgP.toFixed(1);
+  document.getElementById('legM').textContent=avgM.toFixed(1);
+  document.getElementById('legL').textContent=avgL.toFixed(1);
+
+  // Day of week pattern
+  const dowData=[0,0,0,0,0,0,0];const dowCount=[0,0,0,0,0,0,0];
+  vals.forEach(function(v){const d=new Date(v.date);const w=d.getDay();dowData[w]+=v.total;dowCount[w]++});
+  const dowAvg=dowData.map(function(s,i){return dowCount[i]>0?s/dowCount[i]:0});
+  const maxDow=Math.max.apply(null,dowAvg)||1;
+  const dowDiv=document.getElementById('anaDow');
+  dowDiv.innerHTML='';
+  const dowNames=['日','一','二','三','四','五','六'];
+  dowAvg.forEach(function(v,i){
+    const g=document.createElement('div');g.style.cssText='flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;justify-content:flex-end';
+    const b=document.createElement('div');b.style.cssText='width:70%;border-radius:4px 4px 0 0;height:'+Math.max(v/maxDow*100,3)+'px;background:linear-gradient(to top,var(--A),var(--C));transition:height 0.5s;opacity:0.8';b.title='星期'+dowNames[i]+' 均分:'+v.toFixed(1);
+    g.appendChild(b);const lb=document.createElement('div');lb.style.cssText='font-size:9px;color:var(--t3)';lb.textContent=dowNames[i];g.appendChild(lb);
+    dowDiv.appendChild(g);
+  });
+  const bestDow=dowAvg.indexOf(Math.max.apply(null,dowAvg));
+  const validDow=dowAvg.map(function(v,i){return v>0?i:-1}).filter(function(i){return i>=0});
+  const worstDow=validDow.length?dowAvg.indexOf(Math.min.apply(null,validDow.map(function(i){return dowAvg[i]}))):0;
+  const diff=dowAvg[bestDow]-dowAvg[worstDow];
+  let dowIns='';
+  if(diff>50)dowIns='<strong>📌 明显周模式：</strong> 星期'+dowNames[bestDow]+'表现最佳（均分'+dowAvg[bestDow].toFixed(0)+'），星期'+dowNames[worstDow]+'最弱（均分'+dowAvg[worstDow].toFixed(0)+'）。差距达'+diff.toFixed(0)+'分，建议分析低日原因。';
+  else if(diff>20)dowIns='<strong>📌 轻微周模式：</strong> 最佳为星期'+dowNames[bestDow]+'，最弱为星期'+dowNames[worstDow]+'。';
+  else dowIns='<strong>📌 生活节奏稳定：</strong> 各天表现较均衡。';
+  document.getElementById('dowInsight').innerHTML=dowIns;document.getElementById('dowInsight').style.display='block';
+
+  // Recurring themes detection from logs
+  const themeKeywords={
+    '😰 戒色/自制力':['手淫','戒色','黄','欲望','邪念','自制','自律'],
+    '🧠 自我批判/认同':['自责','自我鄙视','自我否定','失败','没用','废物','乌托邦'],
+    '😴 失眠/作息':['失眠','睡不着','熬夜','凌晨','起不了床'],
+    '💪 健身/身体':['练','健身','深蹲','卧推','引体','力竭','背疼','有氧','拉伸'],
+    '📚 学习/知识':['学习','读书','阅读','Anki','卡片','课程','会计','知识'],
+    '🏠 家庭/试管':['试管','家庭','孩子','某人','老妈','老婆','家人'],
+    '💼 工作/事业':['工作','项目','预算','系统','审计','检查','同事'],
+    '🛒 消费/补偿':['买','消费','手机','礼物','京东','购物'],
+    '🎯 拖延/逃避':['拖延','逃避','懈怠','懒','借口','未完成'],
+  };
+  let themeHits={};Object.keys(themeKeywords).forEach(function(k){themeHits[k]=0});
+  vals.forEach(function(v){
+    v.logs.forEach(function(l){
+      Object.keys(themeKeywords).forEach(function(t){themeKeywords[t].forEach(function(kw){if(l.text.includes(kw))themeHits[t]++})});
+    });
+    if(v.insight)Object.keys(themeKeywords).forEach(function(t){themeKeywords[t].forEach(function(kw){if(v.insight.includes(kw))themeHits[t]++})});
+  });
+  const sortedThemes=Object.keys(themeHits).sort(function(a,b){return themeHits[b]-themeHits[a]}).filter(function(k){return themeHits[k]>0});
+  const maxTheme=Math.max.apply(null,sortedThemes.map(function(k){return themeHits[k]}))||1;
+  const thDiv=document.getElementById('anaThemes');
+  if(sortedThemes.length>0){
+    thDiv.innerHTML=sortedThemes.map(function(t){const p=themeHits[t]/maxTheme;return '<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--bd-l)"><div style="font-size:13px;flex:1">'+t+'</div><div style="width:120px;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;flex-shrink:0"><div style="height:100%;width:'+(p*100)+'%;background:linear-gradient(90deg,var(--A),var(--C));border-radius:4px;transition:width 0.6s"></div></div><div style="font-size:12px;color:var(--t2);min-width:30px;text-align:right">'+themeHits[t]+'</div></div>'}).join('');
+  }else{thDiv.innerHTML='<div style="font-size:12px;color:var(--t3)">暂未识别出明显主题</div>'}
+
+  // Correlation
+  const corData=vals.filter(function(v){return v.total>0});
+  if(corData.length>=3){
+    const pA=corData.map(function(v){return v.phys}),mA=corData.map(function(v){return v.ment}),lA=corData.map(function(v){return v.life});
+    const cP=pearson(pA,mA),cPL=pearson(pA,lA),cML=pearson(mA,lA);
+    document.getElementById('anaCor').innerHTML=
+      '<div class="ana-cor-item"><span>🔵 身体 ↔ 🟢 心智</span><span style="font-weight:600;color:'+(Math.abs(cP)>0.5?'var(--M)':'var(--t3)')+'">'+cP.toFixed(2)+'</span></div>'+
+      '<div class="ana-cor-bar"><div class="f" style="width:'+Math.abs(cP*100)+'%;background:'+(cP>=0?'var(--M)':'var(--R)')+'"></div></div>'+
+      '<div class="ana-cor-item"><span>🔵 身体 ↔ 🟠 生活</span><span style="font-weight:600;color:'+(Math.abs(cPL)>0.5?'var(--M)':'var(--t3)')+'">'+cPL.toFixed(2)+'</span></div>'+
+      '<div class="ana-cor-bar"><div class="f" style="width:'+Math.abs(cPL*100)+'%;background:'+(cPL>=0?'var(--M)':'var(--R)')+'"></div></div>'+
+      '<div class="ana-cor-item"><span>🟢 心智 ↔ 🟠 生活</span><span style="font-weight:600;color:'+(Math.abs(cML)>0.5?'var(--M)':'var(--t3)')+'">'+cML.toFixed(2)+'</span></div>'+
+      '<div class="ana-cor-bar"><div class="f" style="width:'+Math.abs(cML*100)+'%;background:'+(cML>=0?'var(--M)':'var(--R)')+'"></div></div>';
+    const maxCor=Math.max(Math.abs(cP),Math.abs(cPL),Math.abs(cML));
+    const maxPair=Math.abs(cP)===maxCor?'身体↔心智':Math.abs(cPL)===maxCor?'身体↔生活':'心智↔生活';
+    let ci='';
+    if(maxCor>0.6)ci='<strong>📌 强相关发现：</strong> '+maxPair+' 之间存在明显'+(cP>0?'正向':'负向')+'相关（r='+maxCor.toFixed(2)+'）。说明这两个维度的表现互相影响。';
+    else if(maxCor>0.3)ci='<strong>📌 中等相关：</strong> '+maxPair+' 之间存在一定关联（r='+maxCor.toFixed(2)+'）。';
+    else ci='<strong>📌 独立性较好：</strong> 各维度相关性较低，是一个健康信号。';
+    document.getElementById('corInsight').innerHTML=ci;document.getElementById('corInsight').style.display='block';
+  }else{document.getElementById('anaCor').innerHTML='<div style="font-size:11px;color:var(--t3)">需要更多数据</div>';document.getElementById('corInsight').style.display='none'}
+
+  // ========== COMPREHENSIVE REPORT ==========
+  let report='';
+
+  // 1. Overall trend
+  const recentAvg=vals.slice(-7).reduce(function(s,v){return s+v.total},0)/Math.min(7,vals.length);
+  const prevAvg=vals.slice(-14,-7).reduce(function(s,v){return s+v.total},0)/Math.min(7,Math.max(1,vals.slice(-14,-7).length));
+  const change=prevAvg>0?(recentAvg-prevAvg)/prevAvg*100:0;
+  report+='<div class="ana-insight" style="border-left-color:var(--A)"><strong>📈 整体趋势：</strong> ';
+  if(change>10)report+='近期表现明显上升（+'+change.toFixed(0)+'%），继续保持 momentum！';
+  else if(change>0)report+='近期小幅上升（+'+change.toFixed(0)+'%），稳步前进中。';
+  else if(change>-10)report+='近期小幅下降（'+change.toFixed(0)+'%），这是正常波动，不必过度担忧。';
+  else report+='近期明显下降（'+change.toFixed(0)+'%），建议回顾近期的变化因素。';
+  report+='</div>';
+
+  // 2. Dimension balance
+  const gap=dims[0].v-dims[2].v;
+  report+='<div class="ana-insight" style="border-left-color:var(--M)"><strong>⚖️ 维度平衡：</strong> ';
+  report+='最强：<span style="color:'+dims[0].c+';font-weight:600">'+dims[0].n+'</span>（'+dims[0].v.toFixed(1)+'分）';
+  if(dims[2].v>0)report+=' · 最弱：<span style="color:'+dims[2].c+';font-weight:600">'+dims[2].n+'</span>（'+dims[2].v.toFixed(1)+'分）';
+  if(gap>12)report+='。维度差距明显（'+gap.toFixed(0)+'分），建议将更多精力向「'+dims[2].n.replace(/^[^\s]+\s/,'')+'」维度倾斜。';
+  else report+='。各维度发展较均衡。';
+  report+='</div>';
+
+  // 3. Stability
+  const variance=vals.reduce(function(s,v){return s+Math.pow(v.total-avg,2)},0)/vals.length;
+  const stdDev=Math.sqrt(variance);
+  report+='<div class="ana-insight" style="border-left-color:var(--C)"><strong>🎯 稳定性分析：</strong> ';
+  if(stdDev<25)report+='非常稳定（标准差'+stdDev.toFixed(1)+'），生活节奏可靠。';
+  else if(stdDev<50)report+='中等波动（标准差'+stdDev.toFixed(1)+'），这是大多数人的正常状态。';
+  else report+='波动较大（标准差'+stdDev.toFixed(1)+'）。建议留意：高低分日的模式差异。';
+  report+='</div>';
+
+  // 4. Emotional pattern insight
+  if(posDays+negDays>0){
+    const ratio=posDays/(posDays+negDays);
+    report+='<div class="ana-insight" style="border-left-color:'+(ratio>0.5?'var(--M)':'var(--R)')+'"><strong>💭 情绪模式：</strong> ';
+    if(ratio>0.7)report+='积极情绪占主导（'+Math.round(ratio*100)+'%），整体的情绪状态健康。';
+    else if(ratio>0.4)report+='积极与消极情绪较均衡（积极占'+Math.round(ratio*100)+'%），注意在低谷日自我关怀。';
+    else report+='消极情绪偏多（占'+Math.round((1-ratio)*100)+'%）。建议关注触发消极情绪的核心情境。';
+    report+='</div>';
+  }
+
+  // 5. Theme-based insight
+  if(sortedThemes.length>0){
+    const topTheme=sortedThemes[0];
+    report+='<div class="ana-insight" style="border-left-color:var(--A)"><strong>🔄 核心主题：</strong> 「'+topTheme.replace(/^[^\s]+\s/,'')+'」是最常出现的主题（'+themeHits[topTheme]+'次）。';
+    if(topTheme.includes('戒色'))report+=' 这是一个消耗性能量巨大的模式。建议不使用"戒"（对抗性框架）而是用"替代"（建设性框架）：当冲动出现时，给自己一个10秒的"替代选择"。';
+    else if(topTheme.includes('自我批判'))report+=' 自我批判有其功能（驱动改变），但如果过于频繁，会产生反效果。建议记录"今天我做了什么"而非"今天我还没做什么"。';
+    else if(topTheme.includes('失眠'))report+=' 睡眠是认知和情绪的基础。建议建立睡前仪式（如23:00后不看手机），将睡眠时长优先于其他活动。';
+    else if(topTheme.includes('健身'))report+=' 健身是你生活中最稳定的积极锚点。建议利用这个优势：用"健身后"作为其他好习惯的触发器。';
+    else if(topTheme.includes('学习'))report+=' 你有强烈的求知欲和系统化学习能力。建议利用这一点：每天固定30分钟"不受干扰的学习时间"。';
+    else report+=' 建议关注这个主题，并思考它与你的年度目标之间的关系。';
+    report+='</div>';
+  }
+
+  // 6. Streak
+  const s=stk(db);
+  report+='<div class="ana-insight" style="border-left-color:var(--Y)"><strong>🔥 连续记录：</strong> 当前连续 '+s+' 天。'+(s>=7?'已经超过一周，习惯正在形成！':s>=3?'连续3天以上，继续保持！':'刚开始建立，坚持就是胜利。')+'</div>';
+
+  // 7. Actionable advice
+  report+='<div class="ana-insight" style="border-left-color:var(--M);background:var(--Mb)"><strong>💡 行动建议：</strong> ';
+  const weakestDim=dims[2];
+  if(weakestDim.v<10)report+='· 重点关注「'+weakestDim.n.replace(/^[^\s]+\s/,'')+'」维度，每天做一个微小但确定的行动（5分钟即可）。';
+  if(negDays>posDays)report+=' · 情绪低谷日增多时，尝试"五分钟行动法"：只做五分钟，做完了可以停下，但通常一旦开始就会继续。';
+  report+=' · 记录"今天做得好的事"（哪怕只有一件），平衡大脑的负面偏好。';
+  report+='</div>';
+
+  // Footer
+  report+='<div style="text-align:center;font-size:10px;color:var(--t3);margin-top:12px;padding-top:12px;border-top:1px solid var(--bd-l)">🤖 Life Guide 分析引擎 · 基于 '+(entries.length)+' 条日记 · 生成于 '+td()+'</div>';
+  document.getElementById('anaReport').innerHTML=report;
+
+  // ===== DEEP PSYCHOLOGICAL ANALYSIS =====
+  var deepHTML='';
+  if(entries.length>=3){
+    // Detect patterns
+    var allText='';
+    vals.forEach(function(v){
+      allText+=v.mood+' ';
+      v.logs.forEach(function(l){allText+=l.text+' '});
+    });
+
+    // 1. Core psychological model diagram
+    deepHTML+='<div style="margin-bottom:14px"><strong>🧠 心理运作模式（基于数据推断）</strong></div>';
+    deepHTML+='<div style="background:var(--bg3);border-radius:var(--rad-sm);padding:14px;font-size:12px;line-height:1.7;font-family:monospace;color:var(--t2)">';
+    deepHTML+='<span style="color:var(--R)">外部触发</span>（工作/家庭/社交）<br>';
+    deepHTML+='&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>';
+    deepHTML+='<span style="color:var(--L)">理想自我被激活</span>（"我应该自律/成功"）<br>';
+    deepHTML+='&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>';
+    deepHTML+='<span style="color:var(--R)">现实与理想对比 → 差距发现</span><br>';
+    deepHTML+='&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>';
+    deepHTML+='<span style="color:var(--A)">愧疚/自责</span><br>';
+    deepHTML+='&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>';
+    deepHTML+='┌─── <span style="color:var(--R)">两种应对</span> ───┐<br>';
+    deepHTML+='<span style="color:var(--R)">逃避型</span>（拖延/手淫）&nbsp;&nbsp;<span style="color:var(--L)">补偿型</span>（消费/研究）<br>';
+    deepHTML+='└─────────┬─────────┘<br>';
+    deepHTML+='&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>';
+    deepHTML+='<span style="color:var(--R)">更多自责（恶性循环）</span></div>';
+
+    // 2. Theme detection with full analysis
+    var hasAddiction=/(手淫|戒色|黄|欲望|邪念)/.test(allText);
+    var hasSelfCrit=/(自责|自我鄙视|自我否定|失败|没用|废物)/.test(allText);
+    var hasInsomnia=/(失眠|睡不着|熬夜|凌晨)/.test(allText);
+    var hasFitness=/(练|健身|深蹲|卧推|引体|力竭)/.test(allText);
+    var hasStudy=/(学习|读书|阅读|Anki|卡片|课程|会计)/.test(allText);
+    var hasFamily=/(试管|家庭|孩子|某人|老妈)/.test(allText);
+    var hasConsumption=/(买|消费|手机|礼物|京东|购物)/.test(allText);
+
+    deepHTML+='<div style="margin-top:14px"><strong>🔍 检测到的核心模式</strong></div>';
+    var patternsFound=0;
+
+    if(hasAddiction){
+      patternsFound++;
+      deepHTML+='<div class="ana-insight" style="border-left-color:var(--R);margin:6px 0"><strong>😰 戒色-失败-自责循环：</strong>';
+      deepHTML+=' 你把戒色当作自律的终极试金石，"连这个都戒不掉，我还有什么能做成？"每次失败演变为全面的自我认同崩塌。';
+      deepHTML+='<br><span style="color:var(--L)">建议：</span>从"戒"（对抗框架）转为"替代"（建设框架）。冲动出现时，给自己10秒替代选择。</div>';
+    }
+
+    if(hasSelfCrit){
+      patternsFound++;
+      deepHTML+='<div class="ana-insight" style="border-left-color:var(--A);margin:6px 0"><strong>🧠 乌托邦-现实撕裂：</strong>';
+      deepHTML+=' "一直在幻想完美的自我而不得"——自我分析变成了替代行动的精神活动。这是元认知陷阱：思考代替了行动。';
+      deepHTML+='<br><span style="color:var(--L)">建议：</span>当发现自己在分析"为什么做不到"时，换成"接下来10分钟我能做什么"。</div>';
+    }
+
+    if(hasInsomnia){
+      patternsFound++;
+      deepHTML+='<div class="ana-insight" style="border-left-color:var(--L);margin:6px 0"><strong>😴 失眠-自责-更难入睡循环：</strong>';
+      deepHTML+=' 身体在发出明确信号（凌晨3-4点醒、易困、易出汗），但倾向用"意志力不够"归因而非"需要调整"。';
+      deepHTML+='<br><span style="color:var(--L)">建议：</span>23:00后放下手机。睡眠优先级高于训练和工作。</div>';
+    }
+
+    if(hasFitness){
+      patternsFound++;
+      deepHTML+='<div class="ana-insight" style="border-left-color:var(--M);margin:6px 0"><strong>💪 健身——积极锚点：</strong>';
+      deepHTML+=' 健身是你最稳定的积极主题。但存在力竭→受伤模式，这是用意志力惩罚身体的信号。';
+      deepHTML+='<br><span style="color:var(--L)">建议：</span>利用"健身完"作为其他好习惯的触发器。关注恢复而非一味突破。</div>';
+    }
+
+    if(hasFamily){
+      patternsFound++;
+      deepHTML+='<div class="ana-insight" style="border-left-color:var(--L);margin:6px 0"><strong>🏠 家庭决策的反复犹豫：</strong>';
+      deepHTML+=' 试管焦虑汇聚了多重人生焦虑——孩子、经济、责任、自我价值。拖延是对"可能失败"的恐惧性回避。';
+      deepHTML+='<br><span style="color:var(--L)">建议：</span>把大决策拆成小步骤：今天只做"查一个资料/问一个人"，不要求立刻决定。</div>';
+    }
+
+    if(hasConsumption){
+      patternsFound++;
+      deepHTML+='<div class="ana-insight" style="border-left-color:var(--L);margin:6px 0"><strong>🛒 补偿性消费模式：</strong>';
+      deepHTML+=' 购买行为（手机/礼物）出现在情绪低谷之后，是用物质获取暂时缓解自我否定。';
+      deepHTML+='<br><span style="color:var(--L)">建议：</span>消费冲动出现时先等24小时。记录购买前的情绪状态。</div>';
+    }
+
+    if(hasStudy){
+      patternsFound++;
+      deepHTML+='<div class="ana-insight" style="border-left-color:var(--M);margin:6px 0"><strong>📚 学习——情绪修复工具：</strong>';
+      deepHTML+=' 沉浸于具体的技术性学习（会计/健身知识）时情绪显著改善。这是你最有效的情绪修复策略。';
+      deepHTML+='<br><span style="color:var(--L)">建议：</span>感到低落时，主动切换到具体的技术问题（一个公式/一个概念/一个动作细节）。</div>';
+    }
+
+    if(patternsFound===0){
+      deepHTML+='<div style="font-size:12px;color:var(--t3);padding:8px 0">导入更多数据后可进行深层模式分析</div>';
+    }
+
+    // 3. Resource assessment
+    deepHTML+='<div style="margin-top:14px"><strong>✅ 你的优势资源</strong></div>';
+    deepHTML+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0">';
+    var resources=[
+      {icon:'🧠',text:'极强的自我觉察',desc:'诚实记录内心挣扎'},
+      {icon:'📐',text:'系统化思维',desc:'反思框架+习惯模型'},
+      {icon:'📚',text:'强烈求知欲',desc:'多领域深入学习'},
+      {icon:'🎯',text:'有心流能力',desc:'能进入高质量专注态'},
+      {icon:'👨‍👩‍👧',text:'家庭责任感',desc:'反复思考家庭决策'},
+      {icon:'💪',text:'健身习惯',desc:'最稳定的积极锚点'},
+    ];
+    resources.forEach(function(r){
+      deepHTML+='<div style="background:var(--Mb);border-radius:var(--rad-sm);padding:8px 10px"><div style="font-weight:600;font-size:12px">'+r.icon+' '+r.text+'</div><div style="font-size:10px;color:var(--t2);margin-top:2px">'+r.desc+'</div></div>';
+    });
+    deepHTML+='</div>';
+
+    // 4. Self-Compassion Cards (Phase 6)
+    deepHTML+='<div style="margin-top:14px"><strong>🫂 自我关怀卡片</strong></div>';
+    var selfCompassionCards=[
+      {cond:'自责',card:'如果你最好的朋友遇到同样的事，你会对他说什么？试着对自己说同样的话。'},
+      {cond:'自我鄙视',card:'你今天的感受 ≠ 你的全部价值。一次失误不等于一个失败的人生。'},
+      {cond:'愧疚',card:'愧疚感告诉你"你在乎"。先感谢这份在乎，再放下它。你已经在努力了。'},
+      {cond:'焦虑',card:'想象你是一棵树。风暴可以摇晃你的枝叶，但无法动摇你的根。'},
+      {cond:'失败',card:'"失败"不是一种状态，而是一个反馈。反馈 ≠ 审判。'},
+      {cond:'废物',card:'你用了两年多时间坚持写日记、学习、健身、反思——这不是一个"废物"会做的事。'},
+      {cond:'失眠',card:'今晚睡不着也没关系。躺着休息也是恢复。不要和睡眠对抗。'},
+      {cond:'拖延',card:'拖延不是性格缺陷，是大脑在保护你免受"可能失败"的风险。谢谢它，然后做5分钟。'},
+    ];
+    var shownCards=0;
+    selfCompassionCards.forEach(function(c){
+      if(allText.indexOf(c.cond)>=0&&shownCards<3){
+        deepHTML+='<div style="padding:8px 12px;margin:4px 0;background:var(--Yb);border-radius:var(--rad-sm);border-left:3px solid var(--Y);font-size:12px;line-height:1.6">💌 <em>'+c.card+'</em></div>';
+        shownCards++;
+      }
+    });
+    if(shownCards===0){
+      deepHTML+='<div style="font-size:11px;color:var(--t3);padding:4px 0">基于数据中检测到的情绪关键词自动匹配</div>';
+    }
+
+    // Mini-Action Engine (Phase 3)
+    deepHTML+='<div style="margin-top:14px"><strong>🎯 最小行动引擎</strong></div>';
+    var miniActions=[
+      {cond:/(手淫|戒色|黄|欲望|邪念)/,'action':'下次冲动时：立即起身做10个俯卧撑（60秒），打破了行为链就能打破冲动','tag':'戒色'},
+      {cond:/(自责|自我鄙视|自我否定)/,'action':'写下1件今天做成了的事（哪怕只是按时吃饭）。用事实对抗自我批判','tag':'自我批判'},
+      {cond:/(失眠|睡不着|凌晨|熬夜)/,'action':'今晚试试：23:00把手机放客厅。前3天会很难受，第4天开始改善','tag':'睡眠'},
+      {cond:/(拖延|逃避|懈怠)/,'action':'对拖延的事说："我只做5分钟。" 设一个计时器。5分钟后你可以停','tag':'拖延'},
+      {cond:/(学习|读书|Anki|课程)/,'action':'今天就打开一页/一题/一分钟。先打开，不要求学完','tag':'学习'},
+    ];
+    var shownActions=0;
+    miniActions.forEach(function(a){
+      if(a.cond.test(allText)&&shownActions<3){
+        deepHTML+='<div style="padding:8px 12px;margin:4px 0;background:var(--Mb);border-radius:var(--rad-sm);border-left:3px solid var(--M);font-size:12px;line-height:1.6"><span class="bdg bdg-m" style="margin-right:6px">'+a.tag+'</span>'+a.action+'</div>';
+        shownActions++;
+      }
+    });
+    if(shownActions===0){
+      deepHTML+='<div style="font-size:11px;color:var(--t3);padding:4px 0">检测到关键触发词时会出现针对性最小行动</div>';
+    }
+
+    // 5. Action recommendations
+    deepHTML+='<div style="margin-top:14px"><strong>💡 七条行动建议</strong></div>';
+    var tips=[
+      '把"戒色"从道德问题降级为习惯问题——它只是习惯交换，不是人格审判',
+      '最小行动单元法：思考"为什么做不到"时，换成"接下来10分钟我能做什么"',
+      '先建立"垃圾版"：记账记3天也行、健身做5分钟也行，先完成再完美',
+      '每天睡前写1件今天做得好的事，平衡大脑的负面偏好',
+      '接受：每天靠近1%，而不是一步到位。幻想中的完美自我不是敌人',
+      '身体信号≠意志力不足。失眠/疼痛是需要调整的信号，不是需要克服的障碍',
+      '利用求知欲：陷入负面情绪时，切换到一个具体的技术问题',
+    ];
+    tips.forEach(function(tip,i){
+      deepHTML+='<div style="display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid var(--bd-l);font-size:12px"><span style="color:var(--A);font-weight:700;flex-shrink:0">'+(i+1)+'.</span><span>'+tip+'</span></div>';
+    });
+  }else{
+    deepHTML='<div style="text-align:center;padding:16px;color:var(--t3)">需要至少3条日记数据才能生成深层分析</div>';
+  }
+  document.getElementById('deepAnalysisContent').innerHTML=deepHTML;
+}
+
+// Pearson correlation
+function pearson(x,y){
+  const n=x.length;if(n<3)return 0;
+  const sx=x.reduce(function(a,b){return a+b},0),sy=y.reduce(function(a,b){return a+b},0);
+  const mx=sx/n,my=sy/n;
+  let num=0,d1=0,d2=0;
+  for(let i=0;i<n;i++){num+=(x[i]-mx)*(y[i]-my);d1+=Math.pow(x[i]-mx,2);d2+=Math.pow(y[i]-my,2)}
+  const den=Math.sqrt(d1*d2);
+  return den===0?0:num/den;
+}
+
+// Export analysis report as MD
+function expAReport(){
+  const db=ld();const entries=Object.keys(db.entries).sort();
+  const vals=entries.map(function(d){const e=db.entries[d];return{date:d,phys:e.scorePhys||0,ment:e.scoreMent||0,life:e.scoreLife||0,total:(e.scorePhys||0)+(e.scoreMent||0)+(e.scoreLife||0),mood:e.mood||''}});
+  const avg=vals.reduce(function(s,v){return s+v.total},0)/vals.length;
+  const avgP=vals.reduce(function(s,v){return s+v.phys},0)/vals.length;
+  const avgM=vals.reduce(function(s,v){return s+v.ment},0)/vals.length;
+  const avgL=vals.reduce(function(s,v){return s+v.life},0)/vals.length;
+  let md='---\ncreated: '+td()+'\ntype: analysis\ntags: [analysis, life-guide]\n---\n\n# 人生数据分析报告 — '+td()+'\n\n## 📊 基本统计\n- 总记录天数: '+entries.length+'\n- 平均分: '+avg.toFixed(1)+'\n- 最长连续打卡: '+stk(db)+'\n- 维度均分: 🔵身体 '+avgP.toFixed(1)+' / 🟢心智 '+avgM.toFixed(1)+' / 🟠生活 '+avgL.toFixed(1)+'\n\n## 📈 趋势\n最近7天数据:\n| 日期 | 身体 | 心智 | 生活 | 总分 |\n|------|------|------|------|------|\n';
+  vals.slice(-7).forEach(function(v){md+='| '+v.date+' | '+v.phys+' | '+v.ment+' | '+v.life+' | '+v.total+' |\n'});
+  md+='\n## 💭 情绪分布\n';
+  const mm={};vals.forEach(function(v){if(v.mood){if(mm[v.mood])mm[v.mood]++;else mm[v.mood]=1}});
+  Object.keys(mm).sort(function(a,b){return mm[b]-mm[a]}).forEach(function(k){md+='- '+k+': '+mm[k]+'次\n'});
+  md+='\n## 🧠 综合分析\n\n_由 Life Guide 自动生成_\n';
+  cpDL(md,'analysis-'+td()+'.md');
+}
+
+// ============================== GOALS ==============================
+function rG(){
+  const db=ld(),y=new Date().getFullYear();const sel=document.getElementById('gy');const cur=sel.value||String(y);sel.innerHTML='';
+  for(let i=y-2;i<=y+3;i++){const o=document.createElement('option');o.value=String(i);o.textContent=i+'年';if(String(i)===cur)o.selected=true;sel.appendChild(o)}
+  const yr=sel.value||String(y);if(!db.goals[yr])db.goals[yr]={phys:[],ment:[],life:[]};
+  ['phys','ment','life'].forEach(function(d){const c=document.getElementById('g'+d[0].toUpperCase()+d.slice(1));const gl=d==='phys'?db.goals[yr].phys:d==='ment'?db.goals[yr].ment:db.goals[yr].life;const cols={phys:'var(--P)',ment:'var(--M)',life:'var(--L)'};if(!gl||!gl.length){c.innerHTML='<div style="font-size:11px;color:var(--t3);padding:5px 0">暂无</div>';return}c.innerHTML=gl.map(function(g,i){return '<div class="gi2"><div class="gif"><div class="gt2">'+esc(g.title)+'</div><div class="gm2">'+(g.measure||'')+'</div><div class="gb"><div class="gf" style="width:'+(g.progress||0)+'%;background:'+cols[d]+'"></div></div></div><button class="btn btn-sm btn-g btn-ic" onclick="eG(\''+d+'\','+i+')">✏️</button></div>'}).join('')})
+}
+function addG(d){document.getElementById('gdi').textContent=d;document.getElementById('gti').value='';document.getElementById('gme').value='';document.getElementById('gpr').value='0';opM('mG')}
+function eG(d,i){const db=ld(),y=document.getElementById('gy').value;const g=db.goals[y][d][i];document.getElementById('gdi').textContent=d+','+i;document.getElementById('gti').value=g.title;document.getElementById('gme').value=g.measure||'';document.getElementById('gpr').value=g.progress||0;opM('mG')}
+function svG(){const db=ld(),y=document.getElementById('gy').value,f=document.getElementById('gdi').textContent,t=document.getElementById('gti').value.trim();if(!t){tt('请输入目标');return}const me=document.getElementById('gme').value.trim(),pr=parseInt(document.getElementById('gpr').value)||0;if(!db.goals[y])db.goals[y]={phys:[],ment:[],life:[]};if(f.includes(',')){const[d,i]=f.split(',');db.goals[y][d][parseInt(i)]={title:t,measure:me,progress:pr}}else{if(!db.goals[y][f])db.goals[y][f]=[];db.goals[y][f].push({title:t,measure:me,progress:pr})}sd(db);clM('mG');tt('✅ 已保存');rG()}
+
+// ============================== DECISIONS ==============================
+function rDC(){const db=ld(),list=db.decisions||[],c=document.getElementById('dcl');if(!list.length){c.innerHTML='<div style="text-align:center;padding:24px;color:var(--t3);font-size:12px">暂无决策<br><button class="btn btn-sm btn-p" style="margin-top:8px" onclick="openDec()">创建</button></div>';return}c.innerHTML=list.map(function(d,i){return '<div class="di2" onclick="eDec('+i+')"><span class="ds2 '+(d.status==='done'?'d':'o')+'">'+(d.status==='done'?'✅ 已决定':'🔄 待决定')+'</span><h4>'+(d.title||'未命名')+'</h4><div class="dm2">'+(d.date||'')+(d.deadline?' · 截至 '+d.deadline:'')+(d.firstStep?' · 🎯第一步:'+esc(d.firstStep):'')+'</div></div>'}).join('')}
+function openDec(){document.getElementById('dmT').textContent='📝 新决策';document.getElementById('dct').value='';document.getElementById('dcc').value='';document.getElementById('dco').value='';document.getElementById('dcr').value='';document.getElementById('dcd').value='';document.getElementById('dci').textContent='';document.getElementById('dcFear').value='';document.getElementById('dcTolerate').value='';document.getElementById('dcFirstStep').value='';opM('mDec')}
+function eDec(i){const db=ld(),d=db.decisions[i];if(!d)return;document.getElementById('dmT').textContent='✏️ 编辑';document.getElementById('dct').value=d.title||'';document.getElementById('dcc').value=d.context||'';document.getElementById('dco').value=d.options||'';document.getElementById('dcr').value=d.criteria||'';document.getElementById('dcd').value=d.deadline||'';document.getElementById('dci').textContent=i;document.getElementById('dcFear').value=d.fear||'';document.getElementById('dcTolerate').value=d.tolerate||'';document.getElementById('dcFirstStep').value=d.firstStep||'';opM('mDec')}
+function svDec(){const db=ld();const title=document.getElementById('dct').value.trim();if(!title){tt('请输入标题');return}const obj={title:title,context:document.getElementById('dcc').value.trim(),options:document.getElementById('dco').value.trim(),criteria:document.getElementById('dcr').value.trim(),deadline:document.getElementById('dcd').value,date:td(),status:'open',fear:document.getElementById('dcFear').value.trim(),tolerate:document.getElementById('dcTolerate').value.trim(),firstStep:document.getElementById('dcFirstStep').value.trim()};const idx=document.getElementById('dci').textContent;if(idx!==''&&!isNaN(parseInt(idx))){obj.status=db.decisions[parseInt(idx)].status||'open';db.decisions[parseInt(idx)]=obj}else db.decisions.push(obj);sd(db);clM('mDec');tt('✅ 已保存');rDC()}
+
+// ============================== WEEKLY ==============================
+function rWK(){const db=ld(),n=new Date(),wid=wn(n);document.getElementById('wl').textContent=wid+' · 概览';const days=[];for(let i=0;i<7;i++){const d=new Date(n);d.setDate(d.getDate()-i);const ds=d.toISOString().slice(0,10);const e=db.entries[ds];days.unshift({date:ds,day:['日','一','二','三','四','五','六'][d.getDay()],phys:e?.scorePhys||0,ment:e?.scoreMent||0,life:e?.scoreLife||0})}const avg2=function(arr){return arr.reduce(function(s,d){return s+d},0)/7};const ap=avg2(days.map(function(d){return d.phys})),am=avg2(days.map(function(d){return d.ment})),al=avg2(days.map(function(d){return d.life}));document.getElementById('wP').textContent=ap.toFixed(0);document.getElementById('wM').textContent=am.toFixed(0);document.getElementById('wL').textContent=al.toFixed(0);const mv=Math.max(ap,am,al);document.getElementById('wB').textContent=ap===mv?'身体':am===mv?'心智':'生活';const ch=document.getElementById('wCh');ch.innerHTML=days.map(function(d){return '<div class="wcg"><div class="wcw"><div class="wb p" style="height:'+Math.max(d.phys/30*55,2)+'px"></div><div class="wb m" style="height:'+Math.max(d.ment/30*55,2)+'px"></div><div class="wb l" style="height:'+Math.max(d.life/30*55,2)+'px"></div></div><div class="wcd">'+d.day+'</div></div>'}).join('');const wk=db.weekly[wid];if(wk){document.getElementById('wg').value=wk.good||'';document.getElementById('wb').value=wk.blocked||'';document.getElementById('wn').value=wk.next||''}else{document.getElementById('wg').value='';document.getElementById('wb').value='';document.getElementById('wn').value=''}}
+function saveW(){const db=ld(),n=new Date(),wid=wn(n);if(!db.weekly)db.weekly={};db.weekly[wid]={good:document.getElementById('wg').value.trim(),blocked:document.getElementById('wb').value.trim(),next:document.getElementById('wn').value.trim(),updated:td()};sd(db);tt('✅ 已保存')}
+
+// ============================== DATA MGMT ==============================
+function expJSON(){const db=ld();const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='lifeguide-'+td()+'.json';a.click();URL.revokeObjectURL(url);tt('📤 导出成功')}
+function rst(){if(!confirm('清除所有数据？不可撤销！'))return;sd(JSON.parse(JSON.stringify(MT)));tt('🗑️ 已重置');rD()}
+
+// ============================== INIT ==============================
+document.addEventListener('DOMContentLoaded',function(){
+  document.getElementById('hd').textContent=tcn();rD();
+  // Register PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(function(){}).catch(function(){});
+  }
+});
+</script>
+</body>
+</html>
